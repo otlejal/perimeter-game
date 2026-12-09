@@ -1,6 +1,6 @@
 /* ПЕРИМЕТР · service worker
    Офлайн-кэш игры. При обновлении файлов поднимите версию PERIMETER_CACHE. */
-const PERIMETER_CACHE = "perimeter-v10";
+const PERIMETER_CACHE = "perimeter-v11";
 const ASSETS = [
   "./",
   "./index.html",

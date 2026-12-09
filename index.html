@@ -44,12 +44,12 @@
   .money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
   .money .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
   .money b{font-family:var(--mono);font-size:16px;color:var(--accent);font-weight:500}
-  .cia{display:flex;gap:10px;align-items:center}
-  .cia-item{display:flex;flex-direction:column;align-items:center;gap:2px;width:20px}
-  .cia-l{font-size:9px;line-height:1;color:var(--muted)}
-  .cia-bar{width:6px;height:24px;background:#16202c;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end}
-  .cia-bar i{display:block;width:100%;height:0;background:var(--ok);transition:height .4s ease, background .4s}
-  .cia-v{font-family:var(--mono);font-size:9px;line-height:1;color:#b9c7d8}
+  .cia{display:flex;gap:12px}
+  .cia-item{display:flex;align-items:center;gap:5px}
+  .cia-l{font-size:10px;color:var(--muted);width:9px}
+  .cia-bar{width:72px;height:6px;background:#16202c;border-radius:3px;overflow:hidden}
+  .cia-bar i{display:block;height:100%;background:var(--ok);transition:width .4s ease, background .4s}
+  .cia-v{font-family:var(--mono);font-size:11px;width:26px;text-align:right;color:#b9c7d8}
   .hud-right{display:flex;gap:7px}
   .btn{
     background:#17253a;border:1px solid #2a4060;border-radius:6px;
@@ -106,6 +106,10 @@
     border-radius:7px;padding:9px 10px;margin-bottom:8px;
   }
   .th-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .th-order{font-family:var(--mono);font-size:8px;color:#6f8196;border:1px solid #22344a;
+    border-radius:3px;padding:1px 4px;margin-left:auto}
+  .th-order-line{font-size:10px;color:#8fa2b8;margin:0 0 8px;padding:5px 8px;border-radius:5px;
+    border:1px dashed #2b3a4d;background:#0b1219}
   .code{
     font-family:var(--mono);font-size:10px;letter-spacing:.06em;
     background:#2a0f12;border:1px solid #5a2026;color:#ff9c9c;
@@ -302,6 +306,35 @@
   .step-t{font-size:12.5px;color:#b6c3d3;line-height:1.45}
   .step-t b{color:var(--text)}
   .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+  /* ---------- Босс-волна: пауза и выбор одной реакции ---------- */
+  .modal.boss-choice{max-width:780px;border-color:#7a2a31;box-shadow:0 0 46px rgba(255,95,95,.22);
+    animation:bossChoicePulse 2.4s ease-in-out infinite}
+  @keyframes bossChoicePulse{
+    0%,100%{box-shadow:0 0 30px rgba(255,95,95,.18)}
+    50%{box-shadow:0 0 58px rgba(255,95,95,.34)}
+  }
+  body.reduce-motion .modal.boss-choice{animation:none}
+  .modal.wave-choice{max-width:780px;border-color:#5a4517;box-shadow:0 0 40px rgba(242,181,68,.16);
+    animation:waveChoicePulse 2.6s ease-in-out infinite}
+  @keyframes waveChoicePulse{
+    0%,100%{box-shadow:0 0 26px rgba(242,181,68,.12)}
+    50%{box-shadow:0 0 50px rgba(242,181,68,.26)}
+  }
+  body.reduce-motion .modal.wave-choice{animation:none}
+  .modal.wave-choice .br-code{color:#f2b544}
+  .kicker.danger{color:#ff8a7a}
+  .boss-react-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0 4px}
+  .boss-react{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;
+    padding:14px;border:1px solid #43303a;border-radius:10px;cursor:pointer;font:inherit;color:#dfe9f4;
+    background:linear-gradient(160deg,#151019,#0b1119 72%);transition:border-color .14s,transform .14s,box-shadow .14s}
+  .boss-react:hover,.boss-react:focus-visible{outline:none;border-color:#f2b544;transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(0,0,0,.42)}
+  .boss-react .br-code{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#ff8a7a}
+  .boss-react .br-name{font-size:15px;font-weight:700;color:#f3f7fc}
+  .boss-react .br-desc{font-size:11px;line-height:1.4;color:#9fb2c7}
+  .boss-react .br-pick{margin-top:auto;padding-top:7px;font-size:11px;font-weight:700;color:#f2b544}
+  .boss-react[disabled]{opacity:.4;cursor:default;transform:none;box-shadow:none}
 
   .about{font-size:13px;color:#b6c3d3;line-height:1.5}
   .eff{display:flex;flex-direction:column;gap:0;margin-top:4px}
@@ -544,23 +577,23 @@
     .hud{gap:12px}
     .hud-mid{gap:16px}
   }
-  @media (max-width:1190px){
-    .hud{gap:12px;padding:0 10px}
-    .hud-mid{gap:12px}
-    .hud-right{gap:5px}
-    .hud-right .btn{padding:7px 9px}
-    .hud-right .kira-label,
-    .hud-right .pc-meta{display:none}
+  @media (min-width:861px){
+    body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+    .hud{flex:0 0 auto}
+    .grid{flex:1 1 auto;height:auto;min-height:0}
   }
-  @media (max-width:980px){
-    .hud{flex-wrap:wrap;height:auto;padding:8px 12px;gap:10px}
-    .hud-mid{margin-left:auto}
-    .hud-right{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
-    .hud-right #startBtn{margin-left:auto}
+  @media (max-width:1240px){
+    .hud{flex-wrap:wrap;height:auto;min-height:58px;padding:8px 12px;gap:8px}
+    .hud-mid{margin-left:0}
+    .hud-right{margin-left:auto}
+  }
+  @media (max-width:1100px){
+    .hint-label,.kira-label,.hq-label{display:none}
+    .hint-toggle,.kira-btn{padding:8px 9px}
   }
   @media (max-width:1100px){
     .grid{grid-template-columns:260px minmax(0,1fr)}
-    .cia{gap:8px}
+    .cia-bar{width:56px}
     .wave-progress{display:none}
   }
   @media (max-width:860px){
@@ -598,6 +631,8 @@
     text-shadow:0 0 8px rgba(242,181,68,.45);animation:kiraPulse 2.2s infinite;
   }
   .kira-label{font-size:9.5px;letter-spacing:.12em;color:#8fe7b8}
+  .hq-label{font-size:9.5px;letter-spacing:.12em;color:#f2b544}
+  .hq-btn .kira-star{color:#f2b544}
   .hint-label{font-size:9.5px;letter-spacing:.12em;color:#f2d59a}
   @keyframes kiraPulse{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -1093,6 +1128,7 @@
   @keyframes bossAir{0%,100%{opacity:.5}50%{opacity:1}}
 
   .shields .sh{filter:drop-shadow(0 0 4px rgba(61,220,132,.3))}
+  .node .lock.dec{fill:#7ef0b0}
   .node .lock{fill:#ff7a6a;font-size:15px;text-anchor:middle;animation:lockIn .3s ease}
   @keyframes lockIn{from{opacity:0}to{opacity:.95}}
   .node.encrypted .nbox{stroke:#8a3038;stroke-dasharray:5 3}
@@ -1108,6 +1144,8 @@
   .token.phase2 circle:first-child{stroke:#ffb15a;stroke-width:2.5}
 
   .vt.audit{position:absolute;top:40px;right:11px;z-index:3}
+  .vt.order{position:absolute;top:40px;right:76px;z-index:3}
+  .vt.order.on{background:#0c1a12;border-color:#3ddc84;color:#bfffe0}
   .vt.audit.on{background:#2a1516;border-color:#7a3038;color:#ff9c8a}
   .node.gap .nbox{animation:gapPulse 1.4s ease-in-out infinite}
   @keyframes gapPulse{
@@ -1183,6 +1221,8 @@
     transition:width .25s ease}
   .ah-hpn{font-family:var(--mono);font-size:9px;color:#ffc9a0}
   .ah-risk{font-family:var(--mono);font-size:9px;color:#ff8a7a}
+  .ah-index{font-family:var(--mono);font-size:9px;color:#7d8ea3}
+  .ah-view{font-family:var(--mono);font-size:9px;color:#7d8ea3;border-left:1px solid #3a2a2a;padding-left:7px}
   .ah-idx{font-family:var(--mono);font-size:9px;color:#7d8ea3}
   .ah-node{font-size:10px;color:#cfe0f0}
   .ah-next{font-family:var(--mono);font-size:9px;color:#f2b544;border-left:1px solid #4a3a1f;padding-left:7px}
@@ -1234,7 +1274,8 @@
     padding:10px 12px;border-radius:8px;background:#0d151f;border:1px solid #26374b;cursor:pointer;
     transition:border-color .12s,transform .12s}
   .hq-offer:hover{border-color:var(--oc,#3d5c82);transform:translateY(-1px)}
-  .hqo-top{font-size:12.5px;font-weight:600;color:#e9f1fa}
+  .hqo-top{font-size:12.5px;font-weight:600;color:#e9f1fa;display:flex;align-items:center;gap:6px}
+  .hqo-top svg{color:var(--oc,#f2b544)}
   .hqo-waves{font-family:var(--mono);font-size:9px;color:#7d8ea3}
   .hqo-mod{font-size:10px;color:#f2b544;border:1px solid #4a3a1f;border-radius:3px;padding:1px 6px;background:#171208}
   .hqo-rep{font-family:var(--mono);font-size:9px;color:#7ef0b0}
@@ -1252,7 +1293,9 @@
   .hqd-desc{font-size:9.5px;color:#7d8ea3}
   .hqd-cost{font-family:var(--mono);font-size:9px;color:#f2b544}
   .hq-sites{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
-  .hq-site{font-size:9.5px;color:#6f7f94;border:1px solid #22303f;border-radius:4px;padding:2px 7px}
+  .hq-site{font-size:9.5px;color:#6f7f94;border:1px solid #22303f;border-radius:4px;padding:2px 7px;
+    display:inline-flex;align-items:center;gap:5px}
+  .hq-site svg{width:12px;height:12px}
   .hq-site.done{color:#7ef0b0;border-color:#2b5a41}
   @media (max-width:760px){.hq-offers,.hq-docs{grid-template-columns:1fr}}
 
@@ -1275,8 +1318,8 @@
     body{overflow:auto}
     .hud{position:sticky;top:0;z-index:20;flex-wrap:wrap;height:auto;padding:8px 10px;gap:8px;
       background:#0c141d}
-    .brand{flex:1 1 auto}
-    .hud-mid{flex:1 1 auto;margin-left:auto;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .brand{flex:1 1 100%}
+    .hud-mid{flex:1 1 100%;margin-left:0;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .hud-right{flex:1 1 100%;flex-wrap:wrap;gap:6px}
     .hud-right .btn{min-height:38px}
     .hud-right #startBtn{flex:1 1 100%;order:10;margin-top:2px}
@@ -1284,8 +1327,6 @@
     .stage{order:1;gap:6px}
     .col{order:2;gap:6px}
     .mapwrap{height:48vh;min-height:320px}
-    .map-zoom{right:8px;bottom:52px}
-    .map-zoom button{width:34px;height:34px}
     .arsenal{max-height:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
     .intel{max-height:none}
     .panel{padding:9px}
@@ -1296,18 +1337,23 @@
     .bs{display:none}
     .hud{padding:7px 9px;padding-left:max(9px, env(safe-area-inset-left));
       padding-right:max(9px, env(safe-area-inset-right));gap:6px}
-    .hud-right{gap:4px}
-    .hud-right .btn{padding:7px 8px;min-height:40px}
-    .hud-right .btn.icon{min-width:38px;padding:7px 0}
-    .hud-right .kira-btn{padding:7px 8px}
-    .hud-right .profile-chip{padding:7px 8px}
+    .hud-right{gap:5px}
     .btn{padding:9px 10px;font-size:12px}
+    .btn.icon{min-width:40px;padding:9px 0}
+    .kira-btn{padding:8px 9px}
+    .hq-label{display:none}
     .cia{gap:8px}
-    .cia-bar{height:20px}
+    .set-row{flex-wrap:wrap;gap:8px}
+    .set-row .set-desc{max-width:none}
+    .set-ctl{margin-left:auto}
+    .cia-bar{width:44px}
     .mapwrap{height:46vh;min-height:300px}
     .map-legend{display:none}
+    .map-zoom{right:8px;bottom:52px}
+    .map-zoom button{width:34px;height:34px}
     .vt.audit{top:38px;right:8px}
-    .view-toggle{top:auto;bottom:8px;left:8px;right:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    .vt.order{top:38px;right:70px}
+    .view-toggle{top:auto;bottom:8px;left:8px;right:8px;overflow-x:auto;overflow-y:hidden;
       justify-content:flex-start;padding-bottom:2px}
     .atk-hud{top:auto;left:8px;right:8px;bottom:100px;transform:none;max-width:none;
       justify-content:flex-start;pointer-events:none}
@@ -1322,20 +1368,368 @@
     .hq-offers,.hq-docs,.pz-grid{grid-template-columns:1fr}
     .mode-row .btn{flex:1 1 100%}
   }
-  @media (max-width:380px){
-    .hud-right{gap:3px}
-    .hud-right .btn.icon{min-width:35px}
-    .hud-right .kira-btn{padding:6px 7px}
-  }
   @media (max-width:420px){
     .bt{font-size:10px;letter-spacing:.12em}
     .logo{font-size:16px}
     .ver-badge{display:none}
     .mapwrap{height:44vh;min-height:280px}
     .pc-ava{width:20px;height:20px}
+    .kira-btn .hint-label,.kira-btn .kira-label{display:none}
+    .hq-label{display:none}
+    .menu-lbl{display:none}
   }
   @media (hover:none){
     .node-tip{display:none !important}
+  }
+
+  /* ======== ПРОГРЕССИВНОЕ РАСКРЫТИЕ ======== */
+  .hud-quick{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+  .hud-quick:empty{display:none}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+  .menu-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+    padding:9px 11px;border-radius:7px;background:#0d151f;border:1px solid #22344a;
+    color:#dfe9f4;font-size:12.5px;cursor:pointer;transition:border-color .12s,background .12s}
+  .menu-btn small{font-size:9.5px;color:#7d8ea3}
+  .menu-btn:hover{border-color:#3d5c82;background:#122033}
+  .menu-note{font-size:10px;color:#5f7186;margin-top:6px}
+  .panel-toggle{cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px;width:100%;
+    background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit;
+    font-size:9.5px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:600}
+  .panel-toggle .caret{color:#5f7186;font-size:9px;margin-left:auto}
+  .coach{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .coach b{color:#cfe0f0;font-weight:600}
+  .coach-step{font-family:var(--mono);font-size:9px;color:#5f7186;border:1px solid #22344a;
+    border-radius:3px;padding:1px 5px}
+  @media (max-width:640px){.menu-grid{grid-template-columns:1fr}}
+
+  .help-fab{
+    position:fixed;right:14px;bottom:14px;z-index:32;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;border:1px solid #3a5674;background:#101c2b;color:#9fc6f0;
+    font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:.15s;
+  }
+  .help-fab:hover{background:#17283c;border-color:#5a86b4;color:#dbeaf8}
+  .hud-menu{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #2a4060}
+  .menu-lbl{font-size:10.5px;letter-spacing:.1em}
+  .menu-section{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#5f7186;margin:12px 0 5px}
+  .menu-primary .wide{width:100%;padding:12px;font-size:13px}
+  .menu-btn b{font-weight:600;font-size:12.5px}
+  .menu-shell{text-align:center}
+  .menu-shell h2{margin-top:2px}
+  .menu-primary{max-width:460px;margin:0 auto}
+  .menu-list{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:12px auto 0;text-align:left}
+  .menu-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+    padding:18px 14px;width:100%;border:1px solid #22344a;border-radius:10px;background:#0c141d;cursor:pointer;
+    transition:border-color .12s,background .12s,transform .12s}
+  .menu-tile:hover{border-color:#3d5c82;background:#122033;transform:translateY(-1px)}
+  .mt-ico{width:44px;height:44px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;
+    background:#101c2b;border:1px solid #2a4060;color:#8fe7b8;font-size:17px;transition:.15s}
+  .menu-tile:hover .mt-ico{border-color:#3ddc84;color:#bfffe0;box-shadow:0 0 16px rgba(61,220,132,.2)}
+  .mt-txt{display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:0}
+  .mt-txt b{font-size:14px;color:#e9f1fa}
+  .mt-txt small{font-size:10.5px;color:#7d8ea3;margin-top:3px;max-width:320px}
+  .mt-arrow{display:none}
+  .mt-ico svg,.sc-ico svg,.undo-btn svg{display:block}
+  .undo-btn{display:grid;place-items:center;width:36px;height:34px;padding:0}
+  .mode-mini .menu-btn b{display:flex;align-items:center;gap:7px}
+  .mode-mini .menu-btn b svg{color:#8fe7b8;flex:0 0 auto}
+  .mode-mini .menu-btn{align-items:center;text-align:center}
+  .mode-mini .menu-btn b{justify-content:center}
+  .mt-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .mt-txt b{font-size:13px;color:#e9f1fa}
+  .mt-txt small{font-size:10px;color:#7d8ea3;margin-top:2px}
+  .mt-arrow{margin-left:auto;color:#5f7186;font-size:14px}
+  .menu-tile:hover .mt-arrow{color:#8fe7b8}
+  .menu-shell .menu-note{text-align:center}
+  .menu-links{display:flex;gap:16px;justify-content:center;margin-top:9px;font-size:10px}
+  .tool-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:5px 0;
+    border-bottom:1px solid #16222f;font-size:11px}
+  .tr-code{font-family:var(--mono);font-size:9.5px;color:#9fc0e0;width:46px;flex:0 0 auto}
+  .tr-name{font-weight:600;color:#dfe9f4}
+  .tr-cost{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--accent)}
+  .tr-eff{flex-basis:100%;color:#7d8ea3;font-size:9.5px;line-height:1.35}
+  .panel.intel{border-left:2px solid #2b527a}
+  .op.rec{border-color:#f2b544;box-shadow:0 0 18px rgba(242,181,68,.12)}
+  .op.rec .op-tag{color:#f2b544}
+
+  /* ======== ПОЛНОЭКРАННЫЕ РАЗДЕЛЫ: АКАДЕМИЯ И ПРОФИЛЬ ======== */
+  #page-root{position:fixed;inset:0;z-index:45;display:none;overflow:auto;
+    background-color:#070b11;
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgba(61,220,132,.06), transparent 55%),
+      radial-gradient(ellipse at 100% 0%, rgba(242,181,68,.05), transparent 45%),
+      linear-gradient(rgba(22,38,56,.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22,38,56,.14) 1px, transparent 1px);
+    background-size:auto, auto, 42px 42px, 42px 42px}
+  #page-root.open{display:block}
+  body.page-open{overflow:hidden}
+  .page-top{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;
+    padding:12px 18px;border-bottom:1px solid #1c2a3a;background:rgba(8,14,21,.94);backdrop-filter:blur(8px)}
+  .page-back{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:6px;
+    border:1px solid #2a4060;background:#101c2b;color:#b9cbdd;font-size:12px;cursor:pointer}
+  .page-back:hover{background:#17283c;color:#e9f1fa}
+  .page-title{font-size:15px;font-weight:700;letter-spacing:.16em;color:#e9f1fa}
+  .page-title small{display:block;font-size:9px;letter-spacing:.12em;color:#6f8199;font-weight:500;margin-top:2px}
+  .page-top-right{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .page-body{max-width:1160px;margin:0 auto;padding:18px 18px 60px}
+  .page-hero{padding:18px 20px;border:1px solid #23364b;border-radius:12px;margin-bottom:14px;
+    background:linear-gradient(135deg,#0d1a26,#0b1119);position:relative;overflow:hidden}
+  .page-hero::after,.start-hero::after,.prof-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(61,220,132,.025) 0 1px, transparent 1px 3px)}
+  .page-hero h1{margin:0 0 6px;font-size:24px;letter-spacing:.06em;color:#f3f7fc}
+  .page-hero p{margin:0;color:#9fb2c7;font-size:13px;line-height:1.5;max-width:760px}
+  .page-hero .hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .page-hero .hero-stats b{font-family:var(--mono);color:var(--accent);font-size:16px}
+  .page-hero .hero-stats span{display:block;font-size:9px;color:#6f8199;letter-spacing:.08em;text-transform:uppercase}
+  .page-nav{position:sticky;top:57px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;
+    padding:8px 0 10px;background:linear-gradient(180deg,#070b11 75%, rgba(7,11,17,0));margin-bottom:8px}
+  .page-nav button{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #26374b;
+    background:#0d151f;color:#9fb2c7;cursor:pointer}
+  .page-nav button:hover{border-color:#3d5c82;color:#e9f1fa}
+  .page-sec{margin:6px 0 26px;scroll-margin-top:110px}
+  .page-sec h2{margin:0 0 4px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfe0f0}
+  .page-sec h2::before{content:"▸ ";color:#3ddc84;font-family:var(--mono)}
+  .page-sec .sec-sub{margin:0 0 12px;font-size:11px;color:#7d8ea3}
+  .term-line{display:flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:10px;
+    color:#6f9f86;letter-spacing:.03em;margin:0 0 6px}
+  .term-line .tl-p{color:#3ddc84}
+  .term-line .tl-r{margin-left:auto;color:#3ddc84}
+  .cov-wrap{margin:8px 0 14px}
+  .cov-l{font-family:var(--mono);font-size:10px;color:#7d8ea3;letter-spacing:.04em}
+  .cov-l b{color:#bfffe0}
+  .cov-bar{height:8px;border-radius:4px;border:1px solid #1f3a2c;background:#08120d;overflow:hidden;margin-top:5px}
+  .cov-bar i{display:block;height:100%;background:linear-gradient(90deg,#3ddc84,#8fe7b8);
+    box-shadow:0 0 10px rgba(61,220,132,.35);transition:width .4s}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .sec-card{padding:12px 14px;border-radius:9px;border:1px solid #22344a;background:#0c141d}
+  .sec-card b{display:block;font-size:12.5px;color:#e9f1fa;margin-bottom:4px}
+  .sec-card p{margin:0;font-size:11px;color:#8fa2b8;line-height:1.45}
+  .sec-card .sc-ico{font-size:16px;color:var(--accent);display:block;margin-bottom:6px}
+  .step-line{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+  .step-line .sl-n{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    border:1px solid #5a4517;background:#1a1710;color:var(--accent);font-family:var(--mono);font-size:11px}
+  .step-line .sl-t{font-size:12px;color:#b6c3d3;line-height:1.45}
+  .atk-group{margin:14px 0 6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5f7186}
+  .atk-row{display:grid;grid-template-columns:46px 1.1fr 1.3fr auto auto;gap:8px;align-items:baseline;
+    padding:7px 0;border-bottom:1px solid #16222f;font-size:11.5px}
+  .atk-row .ar-code{font-family:var(--mono);font-size:10px;color:#9fc0e0}
+  .atk-row .ar-name{color:#dfe9f4;font-weight:600}
+  .atk-row .ar-path{color:#7d8ea3;font-size:10.5px}
+  .atk-row .ar-cnt{font-family:var(--mono);font-size:10px;color:#7ef0b0;text-align:right}
+  .ar-dmg{font-family:var(--mono);font-size:9.5px;white-space:nowrap;text-align:right}
+  .ar-dmg.p-c{color:#ff9c9c}.ar-dmg.p-i{color:#ffc46b}.ar-dmg.p-a{color:#8fb6ff}
+  .atk-block{margin-bottom:6px}
+  .tc-nodes{font-size:8.5px;color:#5f7186;margin-top:4px;line-height:1.35}
+  .tool-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .tool-card{padding:10px 12px;border-radius:8px;border:1px solid #22344a;background:#0c141d;
+    border-left:3px solid var(--cc,#5aa9ff)}
+  .tool-card .tc-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .tool-card .tc-code{font-family:var(--mono);font-size:9.5px;color:#9fc0e0}
+  .tool-card .tc-cost{font-family:var(--mono);font-size:10.5px;color:var(--accent)}
+  .tool-card .tc-name{font-size:12px;color:#e9f1fa;font-weight:600;margin:3px 0 2px}
+  .tool-card .tc-eff{font-size:9.5px;color:#7d8ea3;line-height:1.4}
+  .cat-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;color:#7d8ea3}
+  .cat-head i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .soc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-bottom:12px}
+  .soc-card{padding:12px;border-radius:9px;border:1px solid #22344a;background:#0c141d}
+  .soc-card .sk-l{font-size:9px;letter-spacing:.12em;color:#6f8199;text-transform:uppercase}
+  .soc-card .sk-v{font-family:var(--mono);font-size:22px;color:#e9f1fa;margin:3px 0}
+  .soc-card .sk-s{font-size:10px;color:#7d8ea3}
+  .soc-card.bad{border-color:#5a2026}.soc-card.bad .sk-v{color:#ff8a7a}
+  .soc-card.warn{border-color:#5a4517}.soc-card.warn .sk-v{color:#f2b544}
+  .prof-tabs{display:flex;gap:5px;flex-wrap:wrap;padding:10px 0 12px;position:sticky;top:57px;z-index:3;
+    background:linear-gradient(180deg,#070b11 75%, rgba(7,11,17,0))}
+  .prof-tab{font-size:11.5px;padding:7px 12px;border-radius:7px;border:1px solid #26374b;
+    background:#0c141d;color:#9fb2c7;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .prof-tab svg{width:13px;height:13px;color:#8fe7b8}
+  .prof-tab.on{background:#1a2536;border-color:#3d5c82;color:#e9f1fa}
+  .prof-hero{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid #23364b;
+    border-radius:12px;background:linear-gradient(135deg,#0d1a26,#0b1119);margin-bottom:12px;
+    position:relative;overflow:hidden}
+  .prof-tab.on::before{content:"> ";color:#3ddc84;font-family:var(--mono)}
+  .prof-ava{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#163b42,#2a1f3d);border:1px solid #3d5c82;
+    color:#8fe7d9;font-size:22px;font-family:var(--mono)}
+  .prof-name{font-size:19px;color:#f3f7fc;font-weight:700}
+  .prof-rank{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8fe7b8;margin-top:2px}
+  .prof-sub{font-size:10.5px;color:#7d8ea3;margin-top:3px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .stat-tile{padding:10px 12px;border-radius:8px;border:1px solid #1f3a2c;background:#08120d}
+  .stat-tile .st-l{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6f9f86;font-family:var(--mono)}
+  .stat-tile .st-v{font-family:var(--mono);font-size:18px;color:#bfffe0;margin-top:3px}
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .ach-card{padding:10px 12px;border-radius:8px;border:1px solid #22344a;background:#0c141d}
+  .ach-card.got{border-color:#2b5a41;background:#0b1712}
+  .ach-card b{display:block;font-size:12px;color:#cfe0f0;margin-bottom:2px}
+  .ach-card.got b{color:#8fe7b8}
+  .ach-card span{font-size:10px;color:#7d8ea3;line-height:1.4}
+  .set-wrap{display:flex;flex-direction:column;gap:1px;border:1px solid #22344a;border-radius:9px;
+    overflow:hidden;max-width:840px;margin:0 0 16px}
+  .set-wrap .set-row{margin:0;border-radius:0;border-bottom:1px solid #16222f;background:#0c141d;
+    padding:12px 14px;transition:background .12s}
+  .set-wrap .set-row:hover{background:#0f1a26}
+  .set-group{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#5f7186;
+    margin:0 0 6px;font-family:var(--mono)}
+  .page-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid #16222f}
+  @media (max-width:760px){
+    .page-body{padding:12px 12px 50px}
+    .atk-row{grid-template-columns:40px 1fr auto;grid-template-areas:"code name dmg" "path path cnt"}
+    .atk-row .ar-path{grid-area:path}.atk-row .ar-cnt{grid-area:cnt}
+    .atk-row .ar-code{grid-area:code}.atk-row .ar-name{grid-area:name}.atk-row .ar-dmg{grid-area:dmg}
+    .page-nav{top:53px}
+  }
+
+  /* ======== АКАДЕМИЯ: ПОИСК И БОКОВАЯ НАВИГАЦИЯ ======== */
+  .acad-search{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+  .acad-search input{flex:1 1 320px;max-width:560px;background:#0b121b;border:1px solid #22344a;
+    border-radius:8px;padding:10px 12px;color:#dfe9f4;font:inherit;font-size:12.5px}
+  .acad-search input:focus{outline:none;border-color:#3ddc84;box-shadow:0 0 0 2px rgba(61,220,132,.08)}
+  .acad-search-hint{font-family:var(--mono);font-size:9.5px;color:#6f8199}
+  .acad-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}
+  .acad-side{position:sticky;top:72px;display:flex;flex-direction:column;gap:6px}
+  .acad-nav-btn{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;
+    border:1px solid #22344a;background:#0c141d;color:#9fb2c7;text-align:left;font-size:12px;
+    cursor:pointer;transition:.12s}
+  .acad-nav-btn:hover{border-color:#3d5c82;color:#e9f1fa}
+  .acad-nav-btn.on{border-color:#3ddc84;background:#0b1712;color:#dff7e8}
+  .acad-nav-btn svg{color:#8fe7b8;flex:0 0 auto}
+  .acad-nav-btn .an-count{margin-left:auto;font-family:var(--mono);font-size:9px;color:#6f8199}
+  .acad-main{min-width:0}
+  @media (max-width:900px){
+    .acad-layout{grid-template-columns:1fr}
+    .acad-side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+    .acad-nav-btn{white-space:nowrap}
+  }
+  #logPanel{border-left:2px solid #2a3a2f}
+  #startBtn{box-shadow:0 0 18px rgba(242,181,68,.18)}
+  #startBtn:hover:not(:disabled){box-shadow:0 0 24px rgba(242,181,68,.32)}
+
+  /* ======== ВЫБОР СМЕНЫ ======== */
+  .start-hero{padding:22px;border:1px solid #23364b;border-radius:14px;margin-bottom:16px;
+    background:linear-gradient(135deg,#0e1c29,#0a1119 70%);position:relative;overflow:hidden}
+  .start-hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.04em;color:#f3f7fc}
+  .start-hero p{margin:0;color:#9fb2c7;font-size:13px;line-height:1.5;max-width:720px}
+  .start-hero .btn{margin-top:14px}
+  .shift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .shift-card{position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;
+    text-align:left;padding:14px 15px;border-radius:10px;border:1px solid #22344a;
+    border-left:3px solid var(--oc,#5aa9ff);background:#0c141d;cursor:pointer;
+    transition:border-color .12s,transform .12s,box-shadow .12s}
+  .shift-card:hover{transform:translateY(-1px);border-color:var(--oc,#3d5c82);
+    box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .shift-card.rec{border-color:#f2b544;border-left-color:#f2b544;
+    box-shadow:0 0 22px rgba(242,181,68,.12)}
+  .sc-badge{position:absolute;top:10px;right:10px;font-size:8.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:#161a20;background:#f2b544;border-radius:3px;padding:2px 6px;font-weight:700}
+  .sc-tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7d8ea3;
+    display:flex;align-items:center;gap:5px}
+  .sc-tag svg{color:#8fe7b8}
+  .shift-card b{font-size:15px;color:#f3f7fc;font-weight:700}
+  .sc-desc{font-size:11px;color:#8fa2b8;line-height:1.45}
+  .sc-meta{font-family:var(--mono);font-size:9.5px;color:#6f8199;margin-top:2px}
+  .sc-cta{font-size:11px;color:var(--oc,#5aa9ff);margin-top:6px;font-weight:600}
+  .mode-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .mode-mini .menu-btn{min-height:64px}
+  .start-chosen{margin-top:10px;font-size:11.5px;color:#8fa2b8}
+  .start-chosen b{color:#f2b544}
+  .shift-card.current{border-color:#3ddc84;border-left-color:#3ddc84;box-shadow:0 0 20px rgba(61,220,132,.12)}
+  /* Бейджи «выбрана» / «начни здесь» не должны наезжать на текст карточки. */
+  .shift-card.current, .shift-card.rec{padding-top:34px}
+  .sc-badge.cur{background:#3ddc84;color:#07110b;right:auto;left:10px}
+  .menu-btn.on{border-color:#3ddc84;background:#0c1a12}
+  .start-note{font-size:11px;color:#7d8ea3;margin-top:10px}
+
+  /* ======== ШТАБ: СТРАНИЦА ======== */
+  .hq-hero{display:flex;gap:18px;flex-wrap:wrap;padding:18px;border:1px solid #3a2f1c;
+    border-radius:14px;margin-bottom:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#151208,#0b1119 70%)}
+  .hq-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(242,181,68,.03) 0 1px, transparent 1px 3px)}
+  .hq-rep-box{flex:1 1 280px;min-width:240px}
+  .hq-rep{font-family:var(--mono);font-size:48px;line-height:1;color:#f2b544;
+    text-shadow:0 0 26px rgba(242,181,68,.3);margin-top:4px}
+  .hq-rep-l{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8a6a52;margin-top:2px}
+  .hq-kpis{flex:1 1 320px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .hq-kpi{padding:10px 12px;border:1px solid #3a2f1c;border-radius:8px;background:#0d0f08}
+  .hq-kpi .hk-l{font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:#8a6a52}
+  .hq-kpi .hk-v{font-family:var(--mono);font-size:22px;color:#ffd27a;line-height:1.1;margin-top:2px}
+  .hq-kpi .hk-s{font-size:9px;color:#7d8ea3;margin-top:2px}
+  .hq-active{margin-top:10px;font-size:10.5px;color:#f2b544;line-height:1.4}
+
+  /* ======== 4.0 · ЖИВОЙ БОЙ ======== */
+  .battle-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:26px}
+  .battle-strip[hidden]{display:none}
+  .route-strip{display:flex;align-items:center;gap:4px;overflow-x:auto;flex:1 1 320px;padding:2px 0}
+  .route-node{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;
+    color:#7d8ea3;border:1px solid #22344a;border-radius:4px;padding:2px 6px;white-space:nowrap}
+  .route-node.done{color:#8fe7b8;border-color:#2b5a41}
+  .route-node.now{color:#ffd27a;border-color:#6a4a1f;background:#171208}
+  .route-node.target{color:#ff9c9c;border-color:#5a2026}
+  .route-sep{color:#3d4f63;font-size:9px}
+  .route-contour{font-size:8px;color:#5f7186;margin-left:2px}
+  .route-target{font-family:var(--mono);font-size:9px;color:#ff8a7a;margin-left:6px;white-space:nowrap}
+  .attack-queue{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+  .aq-chip{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:3px;
+    border:1px solid #22344a;color:#6f8199}
+  .aq-chip.now{color:#ffd27a;border-color:#6a4a1f;background:#171208}
+  .aq-chip[data-view]{cursor:pointer}
+  .aq-chip[data-view]:hover{border-color:#4a6280;color:#dfe9f4}
+  .aq-chip.done{opacity:.5;border-style:dashed}
+  .aq-chip.next{color:#8fa2b8;border-color:#2b3a4d}
+  .aq-chip.plan{color:#9fb2c7}
+  .aq-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#5f7186}
+  .aq-sep{color:#3d4f63;font-size:9px}
+  .aq-hint{font-size:9px;color:#5f7186;margin-left:2px}
+  .route-plan{font-size:10px;color:#8fa2b8}
+  .cm-dot.next{border-color:#6a4a1f;color:#ffd27a}
+  .cm-dot.done{opacity:.5}
+  .cm-dot.plan{border-color:#5a3524;color:#ffc0a0}
+  .contour-mini{display:flex;gap:3px;align-items:center}
+  .cm-dot{width:17px;height:17px;border-radius:4px;border:1px solid #22344a;display:grid;place-items:center;
+    font-family:var(--mono);font-size:8px;color:#6f8199;transition:.12s}
+  .cm-dot.on{border-color:#3ddc84;color:#bfffe0;background:#0b1712}
+  .cm-dot.hit{border-color:#7a2a31;color:#ffb0a0;background:#160d0f}
+  .contour-wipe{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;
+    background:rgba(5,9,14,.55);opacity:0}
+  .contour-wipe[hidden]{display:none}
+  .contour-wipe.show{animation:wipeIn .75s ease}
+  .contour-wipe .cw-box{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#cfe0f0;
+    border:1px solid #2b3a4d;background:#0b141d;padding:8px 14px;border-radius:6px;
+    box-shadow:0 0 30px rgba(61,220,132,.2)}
+  @keyframes wipeIn{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
+  .node .trail-mark circle{fill:#0d1b16;stroke:#f2b544;stroke-width:1}
+  .node .trail-mark text{fill:#ffd27a;font-family:var(--mono);font-size:8px;text-anchor:middle}
+  /* План волны: номера видны до атаки, посещённые узлы становятся золотыми. */
+  .node .trail-mark.plan circle{fill:#0a121a;stroke:#5a6b82;stroke-dasharray:2 2}
+  .node .trail-mark.plan text{fill:#9fb2c7}
+  .node .trail-mark.plan.a2 circle{stroke:#5fd0c0}
+  .node .trail-mark.plan.a2 text{fill:#9fe7d8}
+  .node .trail-mark.plan.a3 circle{stroke:#a48cff}
+  .node .trail-mark.plan.a3 text{fill:#cfc2ff}
+  .node .trail-mark.done circle{fill:#0d1b16;stroke:#f2b544}
+  .node .trail-mark.done text{fill:#ffd27a}
+  .node.encrypted .nbox{stroke:#ff5f5f;stroke-dasharray:5 3;animation:encPulse 1.4s ease-in-out infinite}
+  .node.decrypting .nbox{stroke:#7ef0b0;stroke-dasharray:5 3}
+  @keyframes encPulse{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px rgba(255,95,95,.5))}}
+  .node .enc-badge rect{fill:#25090b;stroke:#ff5f5f}
+  .node .enc-badge text{fill:#ffb0a0;font-family:var(--mono);font-size:7px;text-anchor:middle}
+  .node .slot-enc{fill:#ff5f5f}
+  #page-root.open{animation:pageIn .18s ease}
+  @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .modal{animation:modalIn .16s ease;position:relative}
+  .modal::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,#3ddc84,transparent);opacity:.55}
+  @keyframes modalIn{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+  body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{
+    animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  body.high-contrast{--muted:#a9bacd;--line:#33506e;--panel:#101a26}
+  body.high-contrast .tool,body.high-contrast .sec-card,body.high-contrast .menu-tile{border-color:#3d5c82}
+  .hq-offers .hq-offer{min-height:132px}
+  .hq-offer .hqo-top{font-size:13px}
+  .hq-docs .hq-doc{min-height:86px}
+  @media (max-width:760px){
+    .hq-rep{font-size:38px}
+    .hq-kpis{grid-template-columns:repeat(2,1fr)}
   }
 </style>
 </head>
@@ -1345,8 +1739,8 @@
   <div class="brand">
     <span class="logo">◈</span>
     <div>
-      <div class="bt">ПЕРИМЕТР <span class="diff-badge" id="diffBadge">Обычная</span><button class="ver-badge" data-act="whatsnew" title="Что нового в версии 3.5">3.5</button></div>
-      <div class="bs"><span id="opName">Кампания</span> · волна <span id="waveNum">1</span><span id="waveOf"> из <span id="waveTotal">30</span></span></div>
+      <div class="bt">ПЕРИМЕТР <span class="diff-badge" id="diffBadge">Обычная</span><button class="ver-badge" data-act="whatsnew" title="Что нового в версии 4.0">4.0</button></div>
+      <div class="bs"><span id="opName">Кампания</span> · волна <span id="waveNum">1</span><span id="waveOf"> из <span id="waveTotal">30</span></span> · советов: <b id="hintTotal">0</b></div>
       <div class="wave-progress" id="waveProgress" aria-hidden="true"></div>
     </div>
   </div>
@@ -1356,20 +1750,21 @@
     <button class="btn ghost" id="repairBtn" data-act="repair" title="Восстановить К/Ц/Д на 15 пунктов">Ремонт 30 ₽</button>
   </div>
   <div class="hud-right">
-    <button class="btn ghost kira-btn" id="kiraBtn" data-act="kira" title="Кира: разбор волны, советы и журнал смены">
+    <button class="btn ghost kira-btn hint-toggle" id="hintsBtn" data-act="hint-next" title="Быстрый совет Киры · использовано: 0">
+      <span class="kira-star" id="hintsIcon">✦</span><span class="hint-label">СОВЕТ</span><span class="kira-count" id="hintsCount">0</span>
+    </button>
+    <button class="btn ghost kira-btn" id="kiraBtn" data-act="kira" title="Кира — наставник: объяснит волну, даст задачу и разбор">
       <span class="kira-star">✦</span><span class="kira-label">КИРА</span><span class="kira-count" id="kiraCount">0</span>
     </button>
-    <button class="btn ghost profile-chip" id="profileChip" data-act="profile" title="Личное дело стажёра">
-      <span class="pc-ava" id="profileAva">◈</span>
-      <span class="pc-meta"><span class="pc-name" id="profileName">Стажёр</span><span class="pc-rank" id="profileRank">стажёр</span></span>
+    <button class="btn ghost kira-btn hq-btn" id="hqBtn" data-act="hq" title="Штаб холдинга: контракты, репутация, доктрины (G)">
+      <span class="kira-star">⌂</span><span class="hq-label">ШТАБ</span><span class="kira-count" id="hqRep">0</span>
     </button>
-    <button class="btn ghost icon" data-act="undo" title="Отменить последнее действие (Ctrl+Z)">↶</button>
-    <button class="btn ghost icon" data-act="hq" title="Штаб холдинга: контракты, репутация, доктрины (G)">⌂</button>
-    <button class="btn ghost icon" data-act="ops" title="Операции (O)">▦</button>
-    <button class="btn ghost icon" data-act="soc" title="SOC-панель: телеметрия, TTP, соответствие (I)">◫</button>
-    <button class="btn ghost icon" data-act="help" title="Правила (H)">?</button>
-    <button class="btn ghost icon" data-act="settings" title="Настройки">⚙</button>
+    <button class="btn ghost icon undo-btn" data-act="undo" title="Отменить действие (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h8a7 7 0 0 1 0 14h-4"/></svg>
+    </button>
     <button class="btn primary" id="startBtn" data-act="start-wave" title="Начать волну (Enter)">Начать волну</button>
+    <button class="btn ghost hud-menu" data-act="menu" title="Меню (M)"><span class="menu-ico">☰</span><span class="menu-lbl">МЕНЮ</span></button>
+    <div class="hud-quick" id="quickBar"></div>
   </div>
 </header>
 
@@ -1380,19 +1775,26 @@
       <h2>Разведка · волна <span id="intelWave">1</span></h2>
       <div id="intel"></div>
     </section>
-    <section class="panel grow">
+    <section class="panel grow" id="logPanel">
       <h2>Журнал</h2>
       <div class="log" id="log"></div>
     </section>
   </aside>
 
   <section class="stage">
+    <div class="battle-strip" id="battleStrip" hidden>
+      <div class="route-strip" id="routeStrip"></div>
+      <div class="attack-queue" id="attackQueue"></div>
+      <div class="contour-mini" id="contourMini"></div>
+    </div>
     <div class="mapwrap">
       <div class="map-legend"><b>красным</b> — маршрут атаки · клик по узлу — выбрать</div>
       <div class="view-toggle" id="viewToggle"></div>
       <button class="vt audit" id="auditBtn" data-act="audit" title="Аудит: подсветить узлы на маршруте без защиты (A)">АУДИТ</button>
+      <button class="vt order" id="orderBtn" data-act="order" title="Порядок атак: номера узлов и план волны заранее (включено по умолчанию)">ПОРЯДОК</button>
       <div class="map-alert" id="mapAlert"></div>
       <div class="atk-hud" id="atkHud" hidden></div>
+      <div class="contour-wipe" id="contourWipe" hidden></div>
       <svg id="map" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
       <canvas id="fx"></canvas>
       <div class="map-zoom" id="mapZoom" role="group" aria-label="Масштаб карты">
@@ -1414,6 +1816,8 @@
 <div id="intro-root"></div>
 <div id="tutorial-layer"></div>
 <div id="modal-root"></div>
+<div id="page-root"></div>
+<button class="help-fab" data-act="academy" title="Помощь и обучение">?</button>
 <div id="toasts"></div>
 <div id="vignette"></div>
 <div id="banner"></div>
@@ -1520,6 +1924,16 @@ const VIEWS = [
   { id:"cloud",   label:"Облако",      lane:"ОБЛАКО И ПОДРЯДЧИКИ" },
 ];
 const VIEW_LABELS = Object.fromEntries(VIEWS.map(v => [v.id, v.label]));
+/* Основной контур узла: куда камера должна прийти, когда маршрут доходит
+   до этого узла. Нужен, чтобы атака шла по контурам, а не застревала в «Сети». */
+const PRIMARY_VIEW = {
+  inet:"net", perim:"net", web:"net", core:"net", branch:"net", ai:"net",
+  street:"street", parking:"street", reception:"street",
+  office:"office", warehouse:"office", server:"office",
+  bios:"hw", boot:"hw", kernel:"hw", pcie:"hw", usb:"hw", updates:"hw",
+  arm:"office", db:"data", backup:"data",
+  contractor:"cloud", idp:"cloud", saas:"cloud", api:"cloud", ci:"cloud",
+};
 
 const ATTACKS = {
   exploit: { code:"EX", name:"Эксплойт веб-приложения", hp:2, prop:"c", dmg:20, layer:"net",
@@ -1919,11 +2333,11 @@ const TOOLS = {
     about:"Данные о фигурантах, инфраструктуре и тактиках атакующих. Позволяет блокировать кампанию до её развития." },
 
   casb: { code:"CASB", name:"Контроль облачных сервисов", cost:30, cat:"cloud", allow:["saas","api"],
-    dmg:{ apileak:2, cloudmisconfig:2, sessionhijack:1 },
+    dmg:{ apileak:2, cloudmisconfig:2, sessionhijack:1, cloudsupply:1 },
     about:"Прослойка между сотрудниками и облачными сервисами: видит, какие данные уходят наружу, и блокирует запрещённые приложения и выгрузки." },
 
   cspm: { code:"CSPM", name:"Аудит конфигураций", cost:30, cat:"cloud", allow:["saas","api","ci"],
-    dmg:{ cloudmisconfig:3, apileak:1 },
+    dmg:{ cloudmisconfig:3, apileak:1, cloudsupply:1 },
     about:"Сверяет настройки облака с эталоном: открытые хранилища, лишние права, публичные API. Находит ошибки конфигурации до атакующего." },
 
   secrets: { code:"SEC", name:"Менеджер секретов", cost:30, cat:"cloud", allow:["ci","idp"],
@@ -1931,7 +2345,7 @@ const TOOLS = {
     about:"Хранит ключи и токены в одном защищённом месте, выдаёт их короткоживущими и отзывает при компрометации." },
 
   siem: { code:"SIEM", name:"Сбор и корреляция событий", cost:35, cat:"cloud", allow:["idp","api","saas","ci"],
-    dmg:{ sessionhijack:1, cloudmisconfig:1, apileak:1, apt:1 },
+    dmg:{ sessionhijack:1, cloudmisconfig:1, apileak:1, apt:1, cloudsupply:1 },
     about:"Собирает события со всех сервисов и ищет связки: вход из новой страны, массовая выгрузка, ночная сборка. Раскрывает скрытые кампании." },
 };
 
@@ -1996,13 +2410,13 @@ function seededRandom(seed){
 function genEndlessWave(i, seed){
   const pool = Object.keys(ATTACKS);
   const rnd = seededRandom((seed ^ Math.imul(i + 1, 2654435761)) >>> 0);
-  const n = Math.min(7, 1 + Math.floor(i / 4));
+  const n = Math.min(6, 1 + Math.floor(i / 6));
   const set = new Set();
   while(set.size < n) set.add(pool[Math.floor(rnd() * pool.length)]);
   return {
     atk: Array.from(set),
-    hp: 1 + Math.min(3.6, i * 0.05),
-    dmg: 1 + Math.min(4.0, i * 0.06),
+    hp: 1 + Math.min(3.0, i * 0.035),
+    dmg: 1 + Math.min(3.4, i * 0.045),
   };
 }
 function genEndlessList(count, seed){
@@ -2080,7 +2494,7 @@ const OPERATIONS = {
   },
   endless: {
     id:"endless", name:"Бесконечный", full:"Бесконечный режим", tag:"ENDLESS",
-    accent:"#3ddc84", waves: genEndlessList(24, 1), startBonus:24, dmgMul:1.0, rewardBonus:2,
+    accent:"#3ddc84", waves: genEndlessList(24, 1), startBonus:30, dmgMul:1.0, rewardBonus:4,
     desc:"Смена без финала: каждая волна сильнее предыдущей. Рекорд — сколько волн выдержал периметр.",
     endless: true,
   },
@@ -2136,7 +2550,7 @@ const DIFFICULTY = {
             desc:"Меньше бюджета, сильнее атаки, дороже ремонт." },
 };
 
-const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false, music:true, voice:false, follow:true, lastOp:"campaign", tutorial:true, route:"always" };
+const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false, music:true, voice:false, follow:true, quickbar:false, reduceMotion:false, highContrast:false, order:true };
 
 /* ============================ ДОСТИЖЕНИЯ ============================ */
 
@@ -2242,11 +2656,14 @@ const state = {
   waveDebuff: 0,
   liveCut: 0,
   cards: null,
-  audit: false,
+  audit: true,
   dockHintShown: false,
   attackIdx: 0,
   attackTotal: 0,
+  selected: false,
   locked: [],
+  encrypted: [],
+  trail: [],
   implant: null,
   implantActive: false,
   intel: null,
@@ -2333,7 +2750,7 @@ const FX = (() => {
     sy = H / 640;
   }
 
-  /* Та же проекция, что у SVG (preserveAspectRatio="xMidYMid meet"), с учётом зума/панорамы. */
+  /* Та же проекция, что у SVG, с учётом зума/панорамы. */
   function scaleInfo(){
     const s = Math.min(W / vbW, H / vbH);
     return { s, ox: (W - vbW * s) / 2, oy: (H - vbH * s) / 2 };
@@ -2342,7 +2759,7 @@ const FX = (() => {
   function mapY(y){ const k = scaleInfo(); return k.oy + (y - vbY) * k.s; }
   function setViewBox(x, y, w, h){ vbX = x; vbY = y; vbW = w; vbH = h; }
 
-  function active(){ return !!settings.effects && !document.hidden && !!ctx; }
+  function active(){ return !!settings.effects && !settings.reduceMotion && !document.hidden && !!ctx; }
 
   function hotEdges(){
     const set = new Set();
@@ -2523,6 +2940,7 @@ const Music = (() => {
     if(!master) return;
     if(!settings.sound || !settings.music){ ramp(0, .4); return; }
     if(p === "resolve") ramp(.05, .6);
+    else if(p === "alert") ramp(.07, .3);
     else ramp(.02, 1.4);
   }
 
@@ -2580,25 +2998,12 @@ function cineIntro(waveNum, atks, boss, level){
 /* ============================ РЕАКТИВНЫЕ ДЕЙСТВИЯ ============================ */
 
 function renderDock(){
+  /* Старый док реакций убран: выбор реакции теперь идёт через паузу-модалку. */
   const el = document.getElementById("dock");
   if(!el) return;
-  if(state.phase !== "resolve" || !state.cards){ el.hidden = true; el.innerHTML = ""; el.classList.remove("fresh"); return; }
-  const c = state.cards;
-  const card = (k, code, name, desc, tip) =>
-    '<button class="dock-card' + (c[k] ? " used" : "") + '" data-card="' + k + '"' + (c[k] ? " disabled" : "") +
-      ' title="' + esc(tip) + '">' +
-      '<span class="dc-code">' + code + '</span>' +
-      '<span class="dc-name">' + name + '</span>' +
-      '<span class="dc-desc">' + desc + '</span>' +
-    '</button>';
-  el.hidden = false;
-  el.innerHTML = '<span class="dock-lbl">РЕАКЦИЯ</span>' +
-    card("cut", "ALT · Q", "Перехват", "−4 HP текущей атаке",
-      "Одноразовое действие волны. Текущая атака при следующем узле теряет 4 прочности. Жми, когда токен уже на карте — эффект сработает сразу.") +
-    card("iso", "ISO · W", "Изоляция", "−3 HP остальным атакам волны",
-      "Одноразовое действие волны. Атаки этой волны, которые ещё не вышли на карту, стартуют ослабленными на 3 прочности.") +
-    card("evac", "BKP · E", "Резерв", "+6 к самому низкому К/Ц/Д",
-      "Одноразовое действие волны. Самый просевший показатель — конфиденциальность, целостность или доступность — восстановится на 6.");
+  el.hidden = true;
+  el.innerHTML = "";
+  el.classList.remove("fresh");
 }
 
 function playCard(k){
@@ -2623,6 +3028,57 @@ function playCard(k){
   renderDock();
 }
 
+/* Пауза перед волной: игрок выбирает ровно одну реакцию. */
+const REACTIONS = {
+  cut:  { code:"ПЕРЕХВАТ · Q",  name:"Перехват", desc:"Текущая атака теряет 4 HP в начале волны." },
+  iso:  { code:"ИЗОЛЯЦИЯ · W", name:"Изоляция", desc:"Все атаки волны стартуют с −3 HP." },
+  evac: { code:"РЕЗЕРВ · E",   name:"Резерв",   desc:"+6 к самому низкому показателю К/Ц/Д." },
+};
+
+function reactionChoiceModal(boss){
+  const bn = document.getElementById("banner");
+  if(bn) bn.classList.remove("show");
+  const card = (k) => {
+    const r = REACTIONS[k];
+    return '<button class="boss-react" data-reaction="' + k + '">' +
+      '<span class="br-code">' + r.code + '</span>' +
+      '<span class="br-name">' + r.name + '</span>' +
+      '<span class="br-desc">' + r.desc + '</span>' +
+      '<span class="br-pick">Выбрать →</span>' +
+    '</button>';
+  };
+  openModal(
+    '<div class="kicker' + (boss ? " danger" : "") + '">' +
+      (boss ? "БОСС-ВОЛНА · ПАУЗА" : "ВОЛНА " + (state.wave + 1) + " · ПАУЗА") + '</div>' +
+    '<h2>Выбери одну реакцию</h2>' +
+    '<p>Атака не начнётся, пока ты не выберешь. Одно действие повлияет на ход волны, а остальные реакции будут недоступны.</p>' +
+    '<div class="boss-react-grid">' + card("cut") + card("iso") + card("evac") + '</div>' +
+    '<div class="lesson"><b>КАК ВЫБРАТЬ</b>Нажми на карточку или клавишу Q / W / E (1 / 2 / 3). Пауза держится до выбора.</div>',
+    true
+  );
+  const m = document.querySelector("#modal-root .modal");
+  if(m){
+    m.classList.add(boss ? "boss-choice" : "wave-choice");
+    m.dataset.reactionChoice = "1";
+  }
+}
+
+function chooseReaction(k){
+  if(!reactionChoiceResolve || !REACTIONS[k]) return;
+  const bossNow = (state.wave + 1) % 5 === 0;
+  playCard(k);
+  state.cards = null;
+  state.dockHintShown = true;
+  renderDock();
+  log("warn", "Реакция выбрана: «" + REACTIONS[k].name + "». Остальные реакции в этой волне недоступны.");
+  toast("Реакция «" + REACTIONS[k].name + "» активирована. " +
+    (bossNow ? "Босс-волна начинается." : "Волна начинается."), "ok");
+  closeModal();
+  const done = reactionChoiceResolve;
+  reactionChoiceResolve = null;
+  done();
+}
+
 /* ============================ ХАРАКТЕР АТАК · 3.1 ============================ */
 
 const ACTORS = {
@@ -2636,8 +3092,6 @@ const ACTORS = {
 function currentActor(){ return ACTORS[state.operation] || "НЕИЗВЕСТНЫЙ"; }
 
 function aptDetected(){
-  if(settings.route === "always") return true;
-  if(settings.route === "never") return false;
   const need = ["ids", "honeypot", "threatintel", "siem"];
   return Object.values(state.placed).some(arr => (arr || []).some(t => need.includes(t)));
 }
@@ -2815,8 +3269,6 @@ function applyEventChoice(which){
 /* ============================ ТУМАН ВОЙНЫ · 3.2 ============================ */
 
 function intelKnown(){
-  if(settings.route === "never") return false;
-  if(settings.route === "always") return true;
   const waveNum = state.wave + 1;
   return waveNum <= 2 || hasDoctrine("analyst") ||
     !!(state.intel && state.intel.wave === state.wave && state.intel.route);
@@ -2824,16 +3276,12 @@ function intelKnown(){
 
 function buyIntel(){
   if(state.phase !== "build"){ toast("Разведка — до старта волны."); return; }
-  if(settings.route !== "intel"){
-    toast(settings.route === "always" ? "Маршруты и так видны: режим «Всегда» в настройках." : "Маршруты скрыты настройкой.", "ok");
-    return;
-  }
-  if((state.wave + 1) <= 2){ toast("Маршруты первых волн видны бесплатно."); return; }
-  if(state.intel && state.intel.wave === state.wave && state.intel.route){ toast("Маршруты уже разведаны."); return; }
+  if((state.wave + 1) <= 2){ toast("Маршруты и детали первых волн видны бесплатно."); return; }
+  if(state.intel && state.intel.wave === state.wave && state.intel.route){ toast("Детали уже разведаны."); return; }
   if(state.budget < 8){ toast("Не хватает бюджета: нужно 8 ₽.", "bad"); return; }
   state.budget -= 8;
   state.intel = { wave: state.wave, route: true };
-  log("ok", "Разведка: маршруты волны раскрыты (−8 ₽)");
+  log("ok", "Разведка: контрмеры и расчёт защиты раскрыты (−8 ₽)");
   renderAll();
   saveGame();
 }
@@ -2910,8 +3358,9 @@ const HQ_SITES = {
     ] },
 };
 
-const HQ_MODS = [
-  { id:"std",   name:"стандарт",            hp:1,    dmg:1,    bonus:0 },
+const HQ_ICON = { office:"building", branch:"layers", dc:"pulse", wh:"tools", cloud:"moon" };
+
+const HQ_MODS = [  { id:"std",   name:"стандарт",            hp:1,    dmg:1,    bonus:0 },
   { id:"rush",  name:"аврал: урон +20%",    hp:1,    dmg:1.2, bonus:8 },
   { id:"tight", name:"экономия: старт −20", hp:1,    dmg:1,    bonus:-20 },
   { id:"hard",  name:"жёсткие: HP +25%",    hp:1.25, dmg:1,    bonus:10 },
@@ -2990,7 +3439,7 @@ function hqModal(){
     const m = HQ_MODS.find(x => x.id === o.mod) || HQ_MODS[0];
     const done = holding.completed[o.site];
     return '<button class="hq-offer" data-hq-take="' + i + '" style="--oc:' + s.accent + '">' +
-      '<span class="hqo-top">' + esc(s.icon + " " + s.name) + (done ? " · ★" + done.stars : "") + '</span>' +
+      '<span class="hqo-top">' + svgIcon(HQ_ICON[o.site] || "building", 14) + esc(s.name) + (done ? " · ★" + done.stars : "") + '</span>' +
       '<span class="hqo-waves">' + s.waves.length + ' волн</span>' +
       '<span class="hqo-mod">' + esc(m.name) + '</span>' +
       '<span class="hqo-rep">+' + o.rep + ' репутации · старт ' + (20 + (m.bonus || 0) + logist) + ' ₽</span>' +
@@ -3058,8 +3507,9 @@ function buyDoctrine(id){
   holding.rep -= d.cost;
   holding.doctrines.push(id);
   saveHolding();
+  renderHud();
   toast("Доктрина изучена: " + d.name, "ok");
-  hqModal();
+  if(PAGE.id === "hq") renderPage(); else hqModal();
 }
 
 function completeContract(win, stars){
@@ -3087,6 +3537,7 @@ function completeContract(win, stars){
     toast("Контракт провален: −5 репутации", "bad");
   }
   saveHolding();
+  renderHud();
 }
 
 /* ============================ РЕЖИМЫ · 3.5 ============================ */
@@ -3121,10 +3572,33 @@ function recordDaily(waves, done){
 
 function startDaily(){
   if(state.phase === "resolve"){ toast("Дождись окончания атаки.", "bad"); return; }
-  buildDailyOp(dailySeed());
+  const seed = dailySeed();
+  state.stormSeed = seed;
+  buildDailyOp(seed);
   closeModal();
   resetGame("daily");
   toast("Ежедневный вызов: 12 волн", "ok");
+}
+
+function requestDaily(){
+  if(state.phase === "resolve"){ toast("Дождись окончания атаки.", "bad"); return; }
+  const progress = state.wave > 0 ||
+    Object.keys(state.placed).some(k => (state.placed[k] || []).length) ||
+    state.cia.c < 100 || state.cia.i < 100 || state.cia.a < 100;
+  if(progress){
+    openModal(
+      '<div class="kicker">НОВАЯ СМЕНА</div>' +
+      '<h2>Начать ежедневный вызов?</h2>' +
+      '<p>Текущая смена и расстановка защиты будут сброшены. Ежедневный вызов — 12 волн на общем seed дня.</p>' +
+      '<div class="modal-actions">' +
+        '<button class="btn ghost" data-act="close">Отмена</button>' +
+        '<button class="btn danger" data-act="daily-confirm">Начать</button>' +
+      '</div>',
+      true
+    );
+    return;
+  }
+  startDaily();
 }
 
 const PUZZLES = [
@@ -3182,6 +3656,7 @@ function completePuzzle(){
 
 function puzzlesModal(){
   if(state.phase === "resolve"){ toast("Дождись окончания атаки.", "bad"); return; }
+  const progress = state.wave > 0 || Object.keys(state.placed).some(k => (state.placed[k] || []).length);
   const solved = stats.puzzles ? Object.keys(stats.puzzles).length : 0;
   const cards = PUZZLES.map(p => {
     const st = (stats.puzzles && stats.puzzles[p.id]) || 0;
@@ -3194,6 +3669,7 @@ function puzzlesModal(){
   openModal(
     '<div class="kicker">ПАЗЛЫ · ЗАЩИТИ ЗА БЮДЖЕТ</div>' +
     '<h2>Решено: ' + solved + ' / ' + PUZZLES.length + '</h2>' +
+    (progress ? '<p class="none" style="color:#f2b544">Выбор пазла начнёт новую смену — текущий прогресс будет сброшен.</p>' : "") +
     '<div class="pz-grid">' + cards + '</div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="daily">Ежедневный вызов</button>' +
@@ -3261,10 +3737,18 @@ function redPick(i){
   RED.round++;
   if(res.leaked) RED.score++;
   if(RED.round >= 3){
-    holding.rep += RED.score * 2;
+    const key = todayKey();
+    if(holding.redDate !== key){
+      holding.redDate = key;
+      const gain = RED.score * 2;
+      holding.rep += gain;
+      toast("RED: " + RED.score + "/3 · +" + gain + " репутации", "ok");
+    } else {
+      toast("RED: " + RED.score + "/3 · награда за сегодня уже получена", "ok");
+    }
     saveHolding();
     if(RED.score === 3) unlock("red3");
-    toast("RED: " + RED.score + "/3 · +" + (RED.score * 2) + " репутации", "ok");
+    renderHud();
   }
   attackerModal(true);
 }
@@ -3310,19 +3794,22 @@ function attackerModal(showResult){
 /* ============================ ПАНЕЛЬ ТЕКУЩЕЙ АТАКИ ============================ */
 
 let ATKH = null;
+let reactionChoiceResolve = null;
 
 function updateAtkHud(hp, atNodeId, pathIdx){
   const el = document.getElementById("atkHud");
   if(!el || !ATKH) return;
+  ATKH.node = atNodeId || null;
   const a = ATKH.atk;
   const max = Math.max(1, a.hp || 1);
   const pct = Math.max(0, Math.min(100, Math.round((Math.max(0, hp) / max) * 100)));
   const hideNext = a.type === "apt" && !aptDetected();
   const nextViews = [];
-  if(!hideNext){
-    for(let j = (pathIdx == null ? -1 : pathIdx) + 1; j < a.path.length; j++){
-      const nv = NODES[a.path[j]] ? NODES[a.path[j]].views : [];
-      nv.forEach(v => { if(v !== state.view && nextViews.indexOf(v) < 0) nextViews.push(v); });
+  if(!hideNext && ATKH.tour){
+    const from = (pathIdx == null ? -1 : pathIdx) + 1;
+    for(let j = from; j < ATKH.tour.length; j++){
+      const v = ATKH.tour[j];
+      if(v !== state.view && nextViews.indexOf(v) < 0) nextViews.push(v);
     }
   }
   const cur = atNodeId && NODES[atNodeId] ? NODES[atNodeId] : null;
@@ -3345,12 +3832,17 @@ function updateAtkHud(hp, atNodeId, pathIdx){
       ? '<span class="ah-trust' + (ATKH.trust != null && ATKH.trust < 50 ? " low" : "") + '">доверие ' +
         (ATKH.trust == null ? 45 : ATKH.trust) + '%</span>'
       : "") +
+    (a.type === "ransom"
+      ? '<span class="ah-hpn" style="color:#ff8a7a">шифр: ' + (state.encrypted || []).length + '</span>'
+      : "") +
     '<span class="ah-risk" title="Урон при прорыве">' + risk + '</span>' +
-    (ATKH.total > 1 ? '<span class="ah-idx">атака ' + ATKH.idx + '/' + ATKH.total + '</span>' : "") +
+    (ATKH.total > 1 ? '<span class="ah-idx">атака ' + ATKH.idx + ' из ' + ATKH.total + '</span>' : "") +
     (cur ? '<span class="ah-node">▸ ' + esc(cur.name) + '</span>' : "") +
+    '<span class="ah-view">контур: ' + esc(VIEW_LABELS[state.view] || state.view) + '</span>' +
     (nextViews.length
       ? '<span class="ah-next">далее: ' + nextViews.map(v => esc(VIEW_LABELS[v])).join(", ") + '</span>'
       : (hideNext ? '<span class="ah-next">маршрут скрыт</span>' : ""));
+  renderBattleStrip();
 }
 
 function hideAtkHud(){
@@ -3383,6 +3875,17 @@ function toggleAudit(){
       : "На маршруте следующей волны дыр нет.", gaps.length ? "bad" : "ok");
   }
   renderMap();
+}
+
+function toggleOrder(){
+  settings.order = !settings.order;
+  saveSettings();
+  const btn = document.getElementById("orderBtn");
+  if(btn) btn.classList.toggle("on", !!settings.order);
+  renderBattleStrip();
+  renderIntel();
+  renderMap();
+  toast(settings.order ? "Порядок атак включён." : "Порядок атак скрыт.");
 }
 
 /* ============================ ТИКЕР НОВОСТЕЙ ============================ */
@@ -3481,6 +3984,20 @@ function buildShareCard(){
   });
 
   x.fillStyle = "#4d5f74";
+  x.font = "10px 'Segoe UI', Arial, sans-serif";
+  x.fillStyle = "#5f7186";
+  x.fillText("контуры:", 34, 306);
+  const VC = { net:"#5aa9ff", street:"#ff9f5a", office:"#f2b544", hw:"#5fd0c0", data:"#a48cff", cloud:"#6ee7f0" };
+  let cxp = 92;
+  VIEWS.forEach(v => {
+    x.fillStyle = VC[v.id] || "#8fa2b8";
+    x.fillRect(cxp, 299, 7, 7);
+    x.fillStyle = "#8fa2b8";
+    x.fillText(v.label, cxp + 11, 306);
+    cxp += 11 + x.measureText(v.label).width + 13;
+  });
+
+  x.fillStyle = "#4d5f74";
   x.font = "11px 'Segoe UI', Arial, sans-serif";
   x.fillText(new Date().toLocaleDateString("ru-RU") + " · seed: " + (state.stormSeed || "—") +
     " · сложность: " + diff().name, 34, 326);
@@ -3571,7 +4088,7 @@ function clearSave(){
 function loadGame(){
   try{
     const d = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if(!d) return false;
+    if(!d || typeof d !== "object" || Array.isArray(d) || typeof d.wave !== "number") return false;
     state.stormSeed = d.stormSeed || state.stormSeed;
     ensureHqOp(d.operation);
     if(d.operation === "daily") buildDailyOp(d.stormSeed || undefined);
@@ -3601,6 +4118,8 @@ function loadGame(){
     state.locked = [];
     state.implantActive = false;
     state.implant = d.implant && d.implant.node && NODES[d.implant.node] ? d.implant : null;
+    state.audit = true;
+    state.selected = true;
     state.intel = d.intel && d.intel.wave != null ? d.intel : null;
     state.hpModNext = d.hpModNext || 0;
     state.sigBuff = d.sigBuff || 0;
@@ -3627,6 +4146,7 @@ function renderAll(){
   renderIntel();
   renderViewToggle();
   renderMap();
+  renderBattleStrip();
   renderInspector();
   renderCats();
   renderArsenal();
@@ -3669,14 +4189,42 @@ function renderHud(){
     kc.hidden = false;
     kc.title = "Использовано советов: " + (state.hintsUsed || 0);
   }
+  const ht = document.getElementById("hintTotal");
+  if(ht) ht.textContent = state.hintsUsed || 0;
   const kb = document.getElementById("kiraBtn");
   if(kb){
-    kb.title = "Кира: разбор волны и консоль · использовано советов: " + (state.hintsUsed || 0) +
+    kb.title = "Кира: совет по текущей волне · использовано: " + (state.hintsUsed || 0) +
       (state.activeHint ? " · есть активная задача" : "") + " · советы " + (settings.hints ? "включены" : "скрыты");
   }
+  const hb = document.getElementById("hintsBtn");
+  if(hb){
+    const hi = document.getElementById("hintsIcon");
+    if(hi) hi.textContent = settings.hints ? "✦" : "✧";
+    hb.classList.toggle("on", !!state.activeHint);
+    hb.classList.toggle("ready", !state.activeHint && state.phase === "build");
+    hb.title = "Получить совет · использовано: " + (state.hintsUsed || 0) +
+      (state.activeHint ? " · активный совет #" + (state.hintsUsed || 0) : " · нажми, чтобы получить совет");
+  }
+  const audBtn = document.getElementById("auditBtn");
+  if(audBtn) audBtn.classList.toggle("on", !!state.audit);
+  const ordBtn = document.getElementById("orderBtn");
+  if(ordBtn) ordBtn.classList.toggle("on", !!settings.order);
+  renderQuickBar();
+  const hc = document.getElementById("hintsCount");
+  if(hc){
+    hc.textContent = state.hintsUsed || 0;
+    hc.title = "Советов использовано: " + (state.hintsUsed || 0);
+  }
+  const hqRepEl = document.getElementById("hqRep");
+  if(hqRepEl) hqRepEl.textContent = holding.rep || 0;
+  const hqBtn = document.getElementById("hqBtn");
+  if(hqBtn) hqBtn.title = "Штаб · репутация " + (holding.rep || 0) + " · неделя " + (holding.week || 1) + " (G)";
 
   const ub = document.querySelector('[data-act="undo"]');
   if(ub) ub.disabled = state.phase !== "build" || state.history.length === 0;
+  document.querySelectorAll('[data-act="undo"]').forEach(el => {
+    el.disabled = state.phase !== "build" || state.history.length === 0;
+  });
 
   const items = [["c","К"],["i","Ц"],["a","Д"]];
   document.getElementById("cia").innerHTML = items.map(([k, l]) => {
@@ -3684,7 +4232,7 @@ function renderHud(){
     const col = v > 60 ? "var(--ok)" : v > 30 ? "var(--accent)" : "var(--bad)";
     return '<div class="cia-item" title="' + PROP_FULL[k] + ': ' + v + ' из 100">' +
       '<span class="cia-l">' + l + '</span>' +
-      '<div class="cia-bar"><i style="height:' + v + '%;background:' + col + '"></i></div>' +
+      '<div class="cia-bar"><i style="width:' + v + '%;background:' + col + '"></i></div>' +
       '<span class="cia-v">' + v + '</span></div>';
   }).join("");
 
@@ -3733,12 +4281,20 @@ function renderIntel(){
       (implantDefused(state.implant.node) ? " · обезврежена" : " · снять: ПОСТ / ПЛМ / FWCTL на узле") + '</div>'
     : "";
   const known = intelKnown();
-  const fogHtml = settings.route === "intel" && (state.wave + 1) > 2
+  const routeKnown = known || !!settings.order;
+  const fogHtml = (state.wave + 1) > 2
     ? (known
-        ? '<span class="intel-ok">◈ маршруты разведаны</span>'
-        : '<button class="btn ghost intel-buy" data-act="buy-intel" title="Раскрыть маршруты всех атак волны · или спроси Киру">разведка маршрутов · 8 ₽</button>')
+        ? '<span class="intel-ok">◈ маршруты и детали разведаны</span>'
+        : routeKnown
+          ? '<span class="intel-ok">◈ маршруты видны по плану</span>' +
+            '<button class="btn ghost intel-buy" data-act="buy-intel" title="Раскрыть контрмеры и расчёт защиты · 8 ₽">детали атак · 8 ₽</button>'
+          : '<button class="btn ghost intel-buy" data-act="buy-intel" title="Раскрыть маршруты всех атак волны · или спроси Киру">разведка маршрутов · 8 ₽</button>')
     : "";
-  box.innerHTML = bossHtml + implantHtml + fogHtml + wave.atk.map(type => {
+  const orderLine = (settings.order && wave.atk.length > 1)
+    ? '<div class="th-order-line">Атаки идут по очереди: ' +
+      wave.atk.map((t, i) => (i + 1) + '. ' + esc(ATTACKS[t].code)).join(" → ") + '</div>'
+    : "";
+  box.innerHTML = bossHtml + implantHtml + fogHtml + orderLine + wave.atk.map((type, ai) => {
     const a = ATTACKS[type];
     const meta = ATTACK_META[type] || {};
     const port = ATTACK_PORT[type] || "";
@@ -3747,6 +4303,7 @@ function renderIntel(){
     if(implantDueNow()) hp += 2;
     const dmg = Math.max(1, Math.round(a.dmg * wave.dmg));
     const hidden = type === "apt" ? !aptDetected() : !known;
+    const routeHidden = type === "apt" ? !aptDetected() : !routeKnown;
     const path = a.path.map(id => NODES[id].name).join(" → ");
     const hw = a.layer === "hw";
     const routeViews = attackViews(a);
@@ -3770,6 +4327,7 @@ function renderIntel(){
       }).join("") + '</div>' : "";
     return '<div class="threat">' +
       '<div class="th-top"><span class="code">' + a.code + '</span>' +
+      (settings.order ? '<span class="th-order">атака ' + (ai + 1) + '</span>' : "") +
       '<span class="hp">прочность ' + hp + '</span></div>' +
       '<div class="th-name">' + esc(a.name) + '</div>' +
       '<div class="tchips">' +
@@ -3777,14 +4335,14 @@ function renderIntel(){
         '<span class="tchip">' + esc(a.cls) + '</span>' +
         signatureChips(type) +
       '</div>' +
-      (hidden
+      (routeHidden
         ? '<div class="th-path hr">маршрут скрыт до обнаружения</div>'
         : '<div class="th-path">' + esc(path) + '</div>') +
       '<div class="th-desc">' + esc(a.desc) + '</div>' +
       (meta.tech ? '<div class="th-ttp"><b>' + esc(meta.tactic) + '</b><br>' +
         esc(meta.tech) + ' · detect: ' + esc(meta.detect) + '</div>' : '') +
       (port ? '<div class="th-port"><b>' + esc(port) + '</b></div>' : '') +
-      (contours && !hidden ? '<div class="th-contours"><span class="th-contours-lbl">контуры:</span>' + contours + '</div>' : '') +
+      (contours && !routeHidden ? '<div class="th-contours"><span class="th-contours-lbl">контуры:</span>' + contours + '</div>' : '') +
       '<div class="th-meta"><span>бьёт по: ' + PROP[a.prop] + '</span>' +
       '<span>урон: ' + dmg + '</span></div>' +
       '<div class="th-bar" title="Условная сила атаки"><i style="width:' + barW + '%"></i></div>' +
@@ -3806,15 +4364,37 @@ function renderViewToggle(){
   }).join("");
 }
 
+/* План волны: узлы в порядке атак. Номер виден на узле в любом контуре, где
+   этот узел есть, и не зависит от того, где атака остановилась. */
+function wavePlannedTrail(){
+  if(!settings.order) return [];
+  const wave = WAVES[state.wave];
+  if(!wave || !Array.isArray(wave.atk)) return [];
+  const out = [];
+  wave.atk.forEach((t, ai) => {
+    if(t === "apt" && !aptDetected()) return;
+    const a = ATTACKS[t];
+    if(!a) return;
+    (a.path || []).forEach((id, step) => {
+      if(out.some(x => x.node === id)) return;
+      out.push({ node:id, idx:out.length + 1, atk:ai + 1, step:step + 1 });
+    });
+  });
+  return out;
+}
+
 function renderMap(){
   const svg = document.getElementById("map");
   const view = POS[state.view] ? state.view : "net";
   const pos = POS[view];
   const firstHints = settings.hints && state.wave === 0 && !Object.keys(state.placed).length;
+  const planned = wavePlannedTrail();
+  const planMap = {};
+  planned.forEach(p => { planMap[p.node] = p; });
 
   const hot = new Set();
   const hotNodes = new Set();
-  if(state.wave < WAVES.length && intelKnown()){
+  if(state.wave < WAVES.length && (intelKnown() || settings.order)){
     WAVES[state.wave].atk.forEach(t => {
       const a = ATTACKS[t];
       if(t === "apt" && !aptDetected()) return;
@@ -3849,6 +4429,11 @@ function renderMap(){
     const gap = state.audit && n.slots > 0 && !inst.length && hotNodes.has(id) ? " gap" : "";
     const imp = state.implant && state.implant.node === id && (state.audit || state.implantActive)
       ? " implant-node" : "";
+    const enc = (state.encrypted || []).indexOf(id) >= 0;
+    const trail = (state.trail || []).filter(t => t.node === id);
+    const visited = trail[0] ? (trail[0].idx || 1) : 0;
+    const planEntry = planMap[id];
+    const encCls = enc ? " encrypted" : "";
 
     const shields = inst.length ? '<g class="shields">' + inst.map((t, i) => {
       const ang = (i / inst.length) * 6.2832 - 1.5708;
@@ -3868,17 +4453,30 @@ function renderMap(){
     const slotDots = n.slots > 0
       ? Array.from({ length: n.slots }, (_, i) => {
           const sx = -((n.slots - 1) * 11) / 2 + i * 11;
-          return '<circle cx="' + sx + '" cy="24" r="2.6" fill="' +
-            (i < inst.length ? "#3ddc84" : "#2b3f57") + '"/>';
+          const col = enc ? "#ff5f5f" : (i < inst.length ? "#3ddc84" : "#2b3f57");
+          return '<circle cx="' + sx + '" cy="24" r="2.6" fill="' + col + '"/>';
         }).join("")
       : "";
 
-    return '<g class="node t-' + n.type + sel + hint + hotNode + gap + imp + '" data-node="' + id + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
-      '<title>' + esc(n.name + " — " + inst.length + "/" + n.slots + " слотов") + '</title>' +
+    const trailMark = visited
+      ? '<g class="trail-mark done a' + (planEntry ? planEntry.atk : 1) + '" transform="translate(-46,-34)">' +
+        '<title>Пройдено: шаг ' + visited + '</title><circle r="7.5"/><text y="3">' + visited + '</text></g>'
+      : (planEntry
+        ? '<g class="trail-mark plan a' + planEntry.atk + '" transform="translate(-46,-34)">' +
+          '<title>Атака ' + planEntry.atk + ' · шаг ' + planEntry.step + ': ' + esc(NODES[id].name) + '</title>' +
+          '<circle r="7.5"/><text y="3">' + planEntry.idx + '</text></g>'
+        : "");
+    const encBadge = enc
+      ? '<g class="enc-badge" transform="translate(46,-34)"><rect x="-14" y="-7.5" width="28" height="15" rx="3"/>' +
+        '<text y="3">ENC</text></g>'
+      : "";
+
+    return '<g class="node t-' + n.type + sel + hint + hotNode + gap + imp + encCls + '" data-node="' + id + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
+      '<title>' + esc(n.name + " — " + inst.length + "/" + n.slots + " слотов" + (enc ? " · зашифровано" : "")) + '</title>' +
       '<rect class="nbox" x="-62" y="-30" width="124" height="60" rx="10"/>' +
       '<text class="n-name" y="-3">' + esc(n.name) + '</text>' +
       '<text class="n-sub" y="15">' + esc(n.sub) + '</text>' +
-      slotDots + badges + shields +
+      slotDots + badges + shields + trailMark + encBadge +
       (gap ? '<text class="gap-i" y="-40">!</text>' : "") +
       (imp ? '<text class="implant-i" y="' + (gap ? "-58" : "-40") + '">◈</text>' : "") +
       '</g>';
@@ -3888,8 +4486,12 @@ function renderMap(){
   const lane = '<text class="lane-label start' + (view === "hw" ? " hw" : "") + '" x="20" y="620">' +
     esc(viewMeta.lane) + '</text>';
   const legend = document.querySelector(".map-legend");
-  if(legend) legend.innerHTML = '<b>красным</b> — маршрут атаки · контур: <b style="color:#9fe7c4">' +
-    esc(viewMeta.label) + '</b> · клик по узлу — выбрать';
+  if(legend){
+    legend.innerHTML = '<b>красным</b> — маршрут атаки · контур: <b style="color:#9fe7c4">' +
+      esc(viewMeta.label) + '</b> · клик по узлу — выбрать' +
+      ((state.encrypted || []).length ? ' · <b style="color:#ff8a7a">ENC</b> — зашифровано' : '') +
+      (((state.trail || []).length || planned.length) ? ' · <b style="color:#f2b544">№</b> — порядок атак' : '');
+  }
 
   const alert = document.getElementById("mapAlert");
   if(alert){
@@ -3951,7 +4553,7 @@ function mapReset(){
     const touchPan = e.pointerType === "touch" && mapView.z > 1.01;
     if(e.pointerType !== "mouse" && !touchPan) return;
     if(e.pointerType === "mouse" && e.button !== 0) return;
-    if(e.target.closest(".view-toggle,.map-zoom,.vt.audit,.dock,.atk-hud")) return;
+    if(e.target.closest(".view-toggle,.map-zoom,.vt.audit,.vt.order,.dock,.atk-hud,.contour-wipe")) return;
     drag = { x:e.clientX, y:e.clientY, cx:mapView.cx, cy:mapView.cy, moved:false, pid:e.pointerId };
     wrap.classList.add("panning");
   });
@@ -4010,14 +4612,11 @@ function renderInspector(){
   }
   if(!state.node){
     const totalDef = Object.values(state.placed).reduce((s, a) => s + a.length, 0);
-    const first = state.wave === 0 && !totalDef;
-    const tip = !settings.hints
-      ? "Выберите узел на схеме, чтобы управлять защитой."
-      : first
-        ? "Для первой волны начните с узла «Периметр»."
-        : "Выберите узел на схеме — увидите слоты и подсказки.";
-    box.innerHTML = '<span class="hint">1. Узел → 2. Средство защиты → 3. Волна. ' + tip + '</span>' +
-      '<span class="hint" style="margin-left:auto">Советов использовано: <b style="color:#b9c7d8">' + (state.hintsUsed || 0) + '</b>' +
+    const coach = !totalDef
+      ? '<span class="coach"><span class="coach-step">ШАГ 1</span><b>Выбери узел на карте</b> — начни с «Периметра» · <button class="linkbtn" data-act="help">как играть</button></span>'
+      : '<span class="coach"><span class="coach-step">ДАЛЬШЕ</span><b>Выбери узел, чтобы усилить защиту</b>, или жми «Начать волну»</span>';
+    box.innerHTML = coach +
+      '<span class="hint" style="margin-left:auto">Советов: <b style="color:#b9c7d8">' + (state.hintsUsed || 0) + '</b>' +
       (totalDef ? ' · защит: <b style="color:#b9c7d8">' + totalDef + '</b>' : '') + '</span>';
     return;
   }
@@ -4054,13 +4653,13 @@ function renderInspector(){
       '<button class="qbtn rec" data-quick="' + adv.tool + '"' + (afford ? "" : " disabled") +
         ' title="' + esc(t.name + " — совет по текущей волне") + '">' +
         esc(t.name) + ' <span class="qc">' + t.cost + ' ₽</span></button>' +
-      ' <button class="linkbtn" data-act="kira" title="Сменить совет в консоли Киры">другой</button></div>';
+      ' <button class="linkbtn" data-act="hint-next" title="Сменить совет">другой</button></div>';
   } else if(adv){
     quick = '<span class="hint" style="margin-left:auto">Совет — на узле «' + esc(NODES[adv.node].name) + '» · ' +
       '<button class="linkbtn" data-hint-focus="' + adv.node + '">перейти</button></span>';
   } else {
     quick = '<span class="hint" style="margin-left:auto">Совет не запрошен · ' +
-      '<button class="linkbtn" data-act="kira">спросить Киру</button></span>';
+      '<button class="linkbtn" data-act="hint-next">получить совет</button></span>';
   }
 
   box.innerHTML = '<b class="ins-name">' + esc(n.name) + '</b>' +
@@ -4119,7 +4718,7 @@ function renderArsenal(){
 }
 
 function renderLog(){
-  document.getElementById("log").innerHTML = state.log.slice(0, 14).map(e =>
+  document.getElementById("log").innerHTML = state.log.slice(0, 18).map(e =>
     '<div class="log-item ' + e.kind + '"><span class="log-t">' + e.t + '</span>' +
     '<span class="log-x">' + esc(e.text) + '</span></div>'
   ).join("") || '<div class="none">Пока тихо.</div>';
@@ -4323,22 +4922,37 @@ function pulse(nodeId, kind){
   setTimeout(() => g.classList.remove(kind), 600);
 }
 
-function markEncrypted(nodeId){
+function markEncrypted(nodeId, backed){
   const g = document.querySelector('[data-node="' + nodeId + '"]');
-  if(!g || g.querySelector(".lock")) return;
-  g.classList.add("encrypted");
-  const t = document.createElementNS(NS, "text");
-  t.setAttribute("class", "lock");
-  t.setAttribute("y", "-38");
-  t.textContent = "▓";
-  g.appendChild(t);
+  if(!g) return;
+  g.classList.add(backed ? "decrypting" : "encrypted");
+  if(!g.querySelector(".lock")){
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("class", "lock" + (backed ? " dec" : ""));
+    t.setAttribute("y", "-38");
+    t.textContent = backed ? "↺" : "▓";
+    g.appendChild(t);
+  }
+  if(!backed){
+    if(!g.querySelector(".enc-badge")){
+      const bg = document.createElementNS(NS, "g");
+      bg.setAttribute("class", "enc-badge");
+      bg.setAttribute("transform", "translate(46,-34)");
+      bg.innerHTML = '<rect x="-14" y="-7.5" width="28" height="15" rx="3"/><text y="3">ENC</text>';
+      g.appendChild(bg);
+    }
+    g.querySelectorAll('circle[cy="24"]').forEach(c => c.setAttribute("fill", "#ff5f5f"));
+  }
 }
 
 async function runAttack(atk){
-  const focus = attackFocusView(atk, state.view);
+  const tour = attackViewPlan(atk.path);
+  const focus = tour[0] || entryViewFor(atk.path);
   if(state.view !== focus){
+    const from = state.view;
     state.view = focus;
     renderAll();
+    showContourWipe(from, focus);
     await wait(280);
   }
 
@@ -4368,6 +4982,7 @@ async function runAttack(atk){
     atk, idx: state.attackIdx || 1, total: state.attackTotal || 1, phase2: false,
     load: atk.type === "ddos" ? 0 : null,
     trust: atk.type === "phishing" ? phishTrust("phishing") : null,
+    tour,
   };
   updateAtkHud(atk.hp, atk.path[0], -1);
 
@@ -4381,19 +4996,21 @@ async function runAttack(atk){
 
   for(let i = 0; i < atk.path.length; i++){
     const id = atk.path[i];
-    let visible = nodeInView(id, state.view);
 
-    if(!visible && settings.follow && NODES[id] && NODES[id].views.length){
-      const nv = NODES[id].views[0];
+    /* Контуры идут по порядку: камера сама переключается на следующий контур
+       в заранее рассчитанном маршруте. */
+    if(settings.follow && tour[i] && tour[i] !== state.view){
+      const from = state.view;
+      const nv = tour[i];
       state.view = nv;
       state.node = null;
       pos = POS[state.view] || {};
       renderMap();
       renderViewToggle();
       renderInspector();
+      showContourWipe(from, nv);
       const layer2 = document.getElementById("tokens");
       if(layer2 && !g.isConnected) layer2.appendChild(g);
-      visible = true;
       log("warn", "Атака ушла в контур «" + VIEW_LABELS[nv] + "» — камера следует за ней");
       if(!crossed){
         crossed = true;
@@ -4402,15 +5019,50 @@ async function runAttack(atk){
       await wait(300);
     }
 
+    let visible = nodeInView(id, state.view);
+
     const p = visible ? pos[id] : null;
+
+    if(visible){
+      if(!(state.trail || []).some(t => t.node === id)){
+        const planEntry = wavePlannedTrail().find(p => p.node === id);
+        const idx = planEntry ? planEntry.idx : (state.trail || []).length + 1;
+        state.trail = state.trail || [];
+        state.trail.push({ node: id, view: state.view, code: atk.code, idx });
+        const nodeG = document.querySelector('[data-node="' + id + '"]');
+        if(nodeG){
+          const tr = nodeG.querySelector(".trail-mark");
+          if(tr){
+            tr.classList.remove("plan");
+            tr.classList.add("done");
+            const t = tr.querySelector("text");
+            if(t) t.textContent = idx;
+          } else {
+            const mk = document.createElementNS(NS, "g");
+            mk.setAttribute("class", "trail-mark done");
+            mk.setAttribute("transform", "translate(-46,-34)");
+            mk.innerHTML = '<circle r="7.5"/><text y="3">' + idx + '</text>';
+            nodeG.appendChild(mk);
+          }
+        }
+      }
+    }
 
     if(visible && tokenAt && id !== tokenAt){
       if(atk.type === "ransom" && lastVisited){
-        markEncrypted(lastVisited);
-        if(!hasBackupOnPath(atk.path) && (state.locked || []).indexOf(lastVisited) < 0 &&
+        const backed = hasBackupOnPath(atk.path);
+        markEncrypted(lastVisited, backed);
+        if(!backed && (state.locked || []).indexOf(lastVisited) < 0 &&
            NODES[lastVisited] && NODES[lastVisited].slots > 0){
+          state.encrypted = state.encrypted || [];
+          if(state.encrypted.indexOf(lastVisited) < 0) state.encrypted.push(lastVisited);
           state.locked.push(lastVisited);
           log("warn", "Шифровальщик: «" + NODES[lastVisited].name + "» — слоты заблокированы");
+        }
+        if(backed && ATKH && !ATKH.backupNote){
+          ATKH.backupNote = true;
+          log("ok", "Бэкап: шифрование не закрепляется на узлах");
+          toast("Резервная копия снимает шифрование", "ok");
         }
       }
       g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
@@ -4489,17 +5141,22 @@ async function runAttack(atk){
     applyDamage(atk.prop, dmgToCia);
     const last = atk.path[atk.path.length - 1];
     if(atk.type === "ransom"){
-      markEncrypted(last);
-      if(!hasBackupOnPath(atk.path) && (state.locked || []).indexOf(last) < 0 &&
+      const backed = hasBackupOnPath(atk.path);
+      markEncrypted(last, backed);
+      if(!backed && (state.locked || []).indexOf(last) < 0 &&
          NODES[last] && NODES[last].slots > 0){
+        state.encrypted = state.encrypted || [];
+        if(state.encrypted.indexOf(last) < 0) state.encrypted.push(last);
         state.locked.push(last);
         log("warn", "Шифровальщик: «" + NODES[last].name + "» — слоты заблокированы");
       }
+      updateAtkHud(hp, last, atk.path.length - 1);
     }
     const lp = (POS[state.view] || {})[last] || null;
     if(lp) floatText(lp, "−" + dmgToCia + " " + PROP[atk.prop], atk.prop);
     pulse(last, "breach");
     SFX.breach();
+    Music.setPhase("alert");
     flashScreen(false);
     shakeStage();
     log("bad", atk.name + ": прорыв, −" + dmgToCia + " " + PROP_FULL[atk.prop]);
@@ -4544,15 +5201,15 @@ async function startWave(){
     state.hintsDone = Array.isArray(state.hintsDone) ? state.hintsDone : [];
     if(!state.hintsDone.includes(old.key)) state.hintsDone.push(old.key);
     state.activeHint = null;
-    log("warn", "Совет снят: началась волна. Новый совет — в консоли «КИРА».");
-    toast("Активный совет снят до следующей волны. Новый — у Киры.");
+    log("warn", "Совет снят: началась волна. Новый совет — по кнопке «✦ СОВЕТ».");
+    toast("Активный совет снят до следующей волны. Новый — по кнопке «✦ СОВЕТ».");
   }
   Tutorial.notify("wave-start");
   const waveNum = state.wave + 1;
   const boss = waveNum % 5 === 0;
   const level = Math.max(1, Math.floor(waveNum / 5));
-  const bossHpMult = boss ? (currentOp().endless ? 1.6 + Math.min(1.2, level * 0.12) : 1.6) : 1;
-  const bossDmgMult = boss ? (currentOp().endless ? 1.1 + Math.min(0.5, level * 0.05) : 1.1) : 1;
+  const bossHpMult = boss ? (currentOp().endless ? 1.6 + Math.min(1.2, Math.max(0, level - 1) * 0.12) : 1.6) : 1;
+  const bossDmgMult = boss ? (currentOp().endless ? 1.1 + Math.min(0.5, Math.max(0, level - 1) * 0.05) : 1.1) : 1;
   const hintsThisWave = Math.max(0, (state.hintsUsed || 0) - (state.buildHints || 0));
   state.minutes += 5;
   if(state.implant){
@@ -4566,10 +5223,12 @@ async function startWave(){
       toast("Активировалась закладка в «" + NODES[state.implant.node].name + "»", "bad");
     }
   }
-  state.cards = { cut:false, iso:false, evac:false };
+  state.cards = boss ? { cut:false, iso:false, evac:false } : null;
   state.waveDebuff = 0;
   state.liveCut = 0;
   state.locked = [];
+  state.trail = [];
+  state.encrypted = [];
   SFX.wave();
   if(boss) SFX.siren();
   announce("ВОЛНА " + waveNum, currentOp().name + (boss ? " · БОСС-ВОЛНА" : ""));
@@ -4579,7 +5238,6 @@ async function startWave(){
   renderLog();
   document.title = "▶ Волна " + waveNum + " · ПЕРИМЕТР";
   Music.setPhase("resolve");
-  renderDock();
   const wrap = document.querySelector(".mapwrap");
   if(wrap && boss) wrap.classList.add("boss-air");
 
@@ -4588,16 +5246,17 @@ async function startWave(){
   if(!wave){ toast("Не удалось загрузить волну. Обновите страницу.", "bad"); state.phase = "build"; renderAll(); return; }
   const results = [];
   state.attackTotal = wave.atk.length;
+  state.attackIdx = 1;
+  renderBattleStrip();
 
   await cineIntro(waveNum, wave.atk, boss, level);
 
-  if(!state.dockHintShown){
-    state.dockHintShown = true;
-    const dk = document.getElementById("dock");
-    if(dk) dk.classList.add("fresh");
-    toast("Реактивные действия: Q — перехват, W — изоляция, E — резерв. Каждое — один раз за волну.", "ok");
-    log("ok", "Кира: во время атаки у тебя три реакции — Q, W, E. По одному разу на волну, видно в тултипах.");
-    setTimeout(() => { if(dk) dk.classList.remove("fresh"); }, 2600);
+  /* Только на босс-волне — пауза и ровно одна реакция. Атака ждёт выбора. */
+  if(boss){
+    await new Promise(resolve => {
+      reactionChoiceResolve = resolve;
+      reactionChoiceModal(true);
+    });
   }
 
   for(let ai = 0; ai < wave.atk.length; ai++){
@@ -4607,7 +5266,12 @@ async function startWave(){
       (state.implantActive ? 2 : 0) + (state.hpModNext || 0) - (state.waveDebuff || 0));
     if(type === "phishing" && trustLow("phishing")) hp += 2;
     const dmg = Math.max(1, Math.round(base.dmg * wave.dmg * diff().dmg * currentOp().dmgMul * bossDmgMult));
+    if(ai > 0){
+      announce("АТАКА " + (ai + 1) + " / " + wave.atk.length, ATTACKS[type].name);
+      await wait(650);
+    }
     state.attackIdx = ai + 1;
+    renderBattleStrip();
     const res = await runAttack({ ...base, type, hp, dmg, boss });
     results.push(res);
     if(state.defeated) break;
@@ -4616,7 +5280,10 @@ async function startWave(){
   if(wrap) wrap.classList.remove("boss-air");
   state.cards = null;
   state.locked = [];
+  state.trail = [];
   state.hpModNext = 0;
+  state.liveCut = 0;
+  state.waveDebuff = 0;
   if(state.sigBuff > 0) state.sigBuff--;
   if(state.trustBuff > 0) state.trustBuff--;
   if(state.implantActive){ state.implant = null; state.implantActive = false; }
@@ -4626,6 +5293,7 @@ async function startWave(){
   Music.setPhase("build");
 
   state.phase = "build";
+  renderBattleStrip();
   renderHud();
   state.buildHints = state.hintsUsed || 0;
 
@@ -4698,8 +5366,7 @@ async function startWave(){
     return;
   }
 
-  const cleanBonus = currentOp().endless ? 6 : 10;
-  const reward = diff().reward + currentOp().rewardBonus + (damaged ? 0 : cleanBonus) + (boss ? diff().reward : 0);
+  const reward = diff().reward + currentOp().rewardBonus + (damaged ? 0 : 10) + (boss ? diff().reward : 0);
   state.budget += reward;
 
   saveStats();
@@ -4719,8 +5386,10 @@ function closeModal(){
   if(pendingDifficulty){
     pendingDifficulty = false;
     const opId = pendingDifficultyOp;
+    const tut = pendingDifficultyTutorial;
     pendingDifficultyOp = null;
-    startShift(opId);
+    pendingDifficultyTutorial = false;
+    startShift(opId, tut);
     return;
   }
   if(state.debrief){
@@ -4773,6 +5442,8 @@ function shakeStage(){
 
 function applyBodySettings(){
   document.body.classList.toggle("crt", !!settings.crt);
+  document.body.classList.toggle("reduce-motion", !!settings.reduceMotion);
+  document.body.classList.toggle("high-contrast", !!settings.highContrast);
 }
 
 document.addEventListener("mousemove", (e) => {
@@ -4914,19 +5585,21 @@ function helpModal(first){
     '<p>Компания «Стабильность-С», 45 человек. Атаки идут волнами по шести контурам: сеть, улица, офис, аппаратный уровень, данные и облако. ' +
       'Перед каждой волной вы видите разведку и расставляете защиту.</p>' +
     '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>КИРА · НАСТАВНИК</b>' +
-      '<p>Я на связи в шапке. Кнопка <b>«КИРА»</b> открывает консоль: бесплатный разбор текущей волны, журнал смены и кнопка <b>«Спросить совет»</b> — она выдаёт одну конкретную задачу. Выполнил задачу — карточка исчезает сама. Счётчик использованных советов — на кнопке «КИРА».</p></div></div>' +
+      '<p>Кнопка <b>«КИРА»</b> в шапке — это я, наставник: объясню волну, дам одну задачу и разбор. Рядом <b>«СОВЕТ»</b> — быстрый совет одним кликом. Выполнил задачу — карточка исчезает сама.</p></div></div>' +
     '<div class="steps">' +
-      '<div class="step"><div class="step-n">1</div><div class="step-t"><b>Выберите контур.</b> Кнопки над схемой переключают «Сеть», «Улица», «Офис», «Аппаратура» и «Данные». В карточке атаки указано, через какие контуры идёт маршрут.</div></div>' +
-      '<div class="step"><div class="step-n">2</div><div class="step-t"><b>Выберите узел и откройте средство защиты.</b> Нажмите на карточку — увидите, что это и против чего работает. Устанавливать не обязательно.</div></div>' +
+      '<div class="step"><div class="step-n">1</div><div class="step-t"><b>Выберите узел.</b> Контуры переключаются кнопками над картой (на телефоне — внизу карты): Сеть, Улица, Офис, Аппаратура, Данные, Облако. Слева — кто идёт в этой волне.</div></div>' +
+      '<div class="step"><div class="step-n">2</div><div class="step-t"><b>Поставьте средство.</b> Выберите узел и средство в арсенале — в инспекторе появится кнопка установки.</div></div>' +
       '<div class="step"><div class="step-n">3</div><div class="step-t"><b>Начните волну.</b> Атака идёт по цепочке узлов; на каждом узле защита снимает прочность. Если прочность кончилась — атака остановлена.</div></div>' +
       '<div class="step"><div class="step-n">4</div><div class="step-t"><b>Прорыв бьёт по К/Ц/Д.</b> Довели любую шкалу до нуля — смена провалена. Переживите все волны операции.</div></div>' +
       '<div class="step"><div class="step-n">5</div><div class="step-t"><b>Каждая пятая волна — босс.</b> Прочность выше, на половине здоровья атака уходит во вторую фазу, зато премия двойная.</div></div>' +
-      '<div class="step"><div class="step-n">6</div><div class="step-t"><b>Реагируйте на ходу.</b> Во время атаки внизу карты появляется док: перехват (Q), изоляция (W) и резерв (E) — по одному разу за волну.</div></div>' +
+      '<div class="step"><div class="step-n">6</div><div class="step-t"><b>Реагируйте на боссе.</b> На босс-волне игра ставится на паузу и просит выбрать ровно одну реакцию: перехват (Q), изоляция (W) или резерв (E). Выбранное действие влияет на волну, остальные отключаются. На обычных волнах реакций нет.</div></div>' +
     '</div>' +
-    '<p class="none">Кнопка <b>АУДИТ</b> (A) подсвечивает узлы на маршруте следующей волны, где нет ни одного средства. ' +
-      'После каждой волны вы получаете звёзды: чистая волна без советов даёт максимум.</p>' +
-    '<p class="none">Между волнами можно отремонтировать К/Ц/Д: +15 за ' + diff().repairCost + ' ₽. ' +
-      'Сложность, звук, эмбиент, голос Киры, скорость анимаций и подсказки — в настройках (⚙).</p>' +
+    '<p class="none">Аудит включён по умолчанию и подсвечивает узлы без защиты на маршруте следующей волны (клавиша A). ' +
+      'Кнопка <b>«ПОРЯДОК»</b> рядом с аудитом показывает номера узлов плана заранее и очередь атак — она включена по умолчанию. ' +
+      'Маршрут и номера видны без совета Киры; разведка за 8 ₽ раскрывает контрмеры и расчёт защиты. ' +
+      'Атаки идут строго по очереди, по одной, а камера сама переходит в следующий контур.</p>' +
+    '<p class="none">Всё остальное — в меню <b>☰</b> и в <b>Академии</b>: кампании, режимы, штаб, правила, обучение, справочник атак и средств, SOC-панель, настройки. ' +
+      'Ремонт К/Ц/Д: +15 за ' + diff().repairCost + ' ₽.</p>' +
     '<p class="none">Горячие клавиши: Enter — волна, R — ремонт, T — советы, Ctrl+Z — отмена, A — аудит, Q/W/E — реактивные действия, G — штаб холдинга, H — правила, S — настройки, O — операции, C — справочник, I — SOC-панель, 1–6 — контуры.</p>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="tutorial">Обучение</button>' +
@@ -4947,29 +5620,14 @@ function settingsModal(){
     '<button class="' + (String(settings[k]) === String(v) ? "on" : "") + '" data-set="' + k +
     '" data-val="' + v + '">' + l + '</button>').join("") + '</div>';
   const profileRow = p
-    ? '<div class="set-row"><div><div class="set-label">Профиль: ' + esc(p.name) + '</div>' +
-      '<div class="set-desc">' + esc(rankFor(stats)) + ' · личное дело, достижения и сброс профиля.</div></div>' +
+    ? '<div class="set-row"><div><div class="set-label">Стажёр: ' + esc(p.name) + '</div>' +
+      '<div class="set-desc">' + esc(rankFor(stats)) + ' · личное дело, достижения и смена пользователя.</div></div>' +
       '<div class="set-ctl"><button class="btn ghost" data-act="profile">Открыть</button></div></div>'
     : '';
-  const endlessNow = !!currentOp().endless;
-  const modeRow =
-    '<div class="set-row"><div><div class="set-label">Режим игры</div>' +
-      '<div class="set-desc">«Сюжет» — операции с финалом, «Бесконечный» — волны до первого провала. Смена режима начнёт новую смену.</div></div>' +
-      '<div class="set-ctl"><div class="seg">' +
-        '<button class="' + (endlessNow ? "" : "on") + '" data-act="set-mode-story">Сюжет</button>' +
-        '<button class="' + (endlessNow ? "on" : "") + '" data-act="set-mode-endless">Бесконечный</button>' +
-      '</div></div></div>' +
-    '<div class="set-row"><div><div class="set-label">Операции и режимы</div>' +
-      '<div class="set-desc">Сюжетные операции, ежедневный вызов, пазлы, режим атакующего и штаб холдинга.</div></div>' +
-      '<div class="set-ctl"><button class="btn ghost" data-act="ops">Выбрать</button></div></div>';
 
   openModal(
     '<div class="kicker">НАСТРОЙКИ</div>' +
     '<h2>Параметры смены</h2>' +
-    modeRow +
-    '<div class="set-row"><div><div class="set-label">Обучение при старте</div>' +
-      '<div class="set-desc">Кира проводит по первому часу новой смены: разведка, средство защиты, первая волна. Можно выключить.</div></div>' +
-      '<div class="set-ctl">' + sw("tutorial") + '</div></div>' +
     profileRow +
     '<div class="set-row"><div><div class="set-label">Звук</div>' +
       '<div class="set-desc">Короткие сигналы установки, попаданий и прорывов.</div></div>' +
@@ -4986,12 +5644,12 @@ function settingsModal(){
     '<div class="set-row"><div><div class="set-label">Советы и подсказки</div>' +
       '<div class="set-desc">Совет Киры, прогноз обороны и отметка рекомендованного средства — только пока совет активен. Клавиша T.</div></div>' +
       '<div class="set-ctl">' + sw("hints") + '</div></div>' +
-    '<div class="set-row"><div><div class="set-label">Маршруты атак</div>' +
-      '<div class="set-desc">«Всегда» — маршрут виден сразу. «По разведке» — туман войны с 3-й волны (8 ₽ или совет). «Скрыты» — только тип атаки.</div></div>' +
-      '<div class="set-ctl">' + seg("route", [["always","Всегда"],["intel","Разведка"],["never","Скрыты"]]) + '</div></div>' +
     '<div class="set-row"><div><div class="set-label">Камера следует за атакой</div>' +
       '<div class="set-desc">Если атака уходит в другой контур, карта сама переключается за ней. Выключи — останешься в своём контуре, атака продолжится незаметно.</div></div>' +
       '<div class="set-ctl">' + sw("follow") + '</div></div>' +
+    '<div class="set-row"><div><div class="set-label">Панель быстрых кнопок</div>' +
+      '<div class="set-desc">Вернуть в шапку иконки Киры, профиля, штаба, операций, SOC, правил и настроек. Для опытных: по умолчанию всё в меню «☰».</div></div>' +
+      '<div class="set-ctl">' + sw("quickbar") + '</div></div>' +
     '<div class="set-row"><div><div class="set-label">Сложность</div>' +
       '<div class="set-desc">' + esc(diff().desc) + ' Меняется сразу; стартовый бюджет — для новой смены.</div></div>' +
       '<div class="set-ctl">' + seg("difficulty", [["easy","Лёгкая"],["normal","Обычная"],["hard","Сложная"]]) + '</div></div>' +
@@ -5013,36 +5671,676 @@ function settingsModal(){
   );
 }
 
+/* ============================ ПОЛНОЭКРАННЫЕ РАЗДЕЛЫ ============================ */
+
+const ICONS = {
+  layers:  '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+  book:    '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 5.5v15"/>',
+  user:    '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/>',
+  building:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+  spark:   '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m6.3 6.3 2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',
+  undo:    '<path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1.2 8.6"/>',
+  target:  '<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  tools:   '<path d="M4 20l6-6"/><path d="m14 4 6 6-3 3-6-6Z"/><path d="m9 9 6 6"/>',
+  pulse:   '<path d="M3 12h4l2-5 3 10 2.5-5H21"/>',
+  play:    '<path d="M8 5v14l11-7Z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  puzzle:  '<path d="M10 3h4v3a2 2 0 1 0 4 0h3v4h-3a2 2 0 1 0 0 4h3v4h-4v-3a2 2 0 1 0-4 0v3H6v-4h3a2 2 0 1 0 0-4H6V6h4Z"/>',
+  red:     '<path d="m12 3 9 17H3Z"/><path d="M12 9v5M12 17h.01"/>',
+  star:    '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
+  shield:  '<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+  bolt:    '<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>',
+  moon:    '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/>',
+  coin:    '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a2 2 0 0 1 0 4h-4"/>',
+  alert:   '<path d="m12 3 9 17H3Z"/><path d="M12 9v5M12 17h.01"/>',
+  sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+};
+function svgIcon(name, size){
+  const p = ICONS[name] || ICONS.layers;
+  const s = size || 18;
+  return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}
+
+const PAGE = { id: null, tab: null };
+
+function pageOpen(){ return !!PAGE.id; }
+function openPage(id, tab){
+  PAGE.id = id;
+  PAGE.tab = tab || (id === "profile" ? "main" : null);
+  const root = document.getElementById("page-root");
+  if(!root) return;
+  root.classList.add("open");
+  document.body.classList.add("page-open");
+  renderPage();
+  root.scrollTop = 0;
+}
+function closePage(){
+  PAGE.id = null; PAGE.tab = null;
+  const root = document.getElementById("page-root");
+  if(root){ root.classList.remove("open"); root.innerHTML = ""; }
+  document.body.classList.remove("page-open");
+}
+function pageTab(tab){ PAGE.tab = tab; renderPage(); const r = document.getElementById("page-root"); if(r) r.scrollTop = 0; }
+function openAcademyAt(anchor){
+  closeModal();
+  openPage("academy");
+  setTimeout(() => {
+    const el = document.getElementById(anchor);
+    if(el) el.scrollIntoView({ block:"start" });
+  }, 60);
+}
+function renderPage(){
+  const root = document.getElementById("page-root");
+  if(!root || !PAGE.id) return;
+  root.innerHTML = PAGE.id === "academy" ? academyPageHtml()
+    : PAGE.id === "start" ? startPageHtml()
+    : PAGE.id === "hq" ? hqPageHtml()
+    : profilePageHtml();
+}
+
+function hqPageHtml(){
+  if((holding.contractsTaken || 0) >= 2) holding.contractsTaken = 0;
+  if(!holding.offers || !holding.offers.length){
+    holding.offers = genOffers(holding);
+    saveHolding();
+  }
+  const sitesDone = Object.keys(holding.completed).length;
+  const total = Object.keys(HQ_SITES).length;
+  const logist = hasDoctrine("logist") ? 15 : 0;
+  const pct = Math.round((sitesDone / total) * 100);
+
+  const offerHtml = holding.offers.map((o, i) => {
+    const s = HQ_SITES[o.site];
+    const m = HQ_MODS.find(x => x.id === o.mod) || HQ_MODS[0];
+    const done = holding.completed[o.site];
+    return '<button class="hq-offer" data-hq-take="' + i + '" style="--oc:' + s.accent + '">' +
+      '<span class="hqo-top">' + svgIcon(HQ_ICON[o.site] || "building", 14) + esc(s.name) + (done ? " · ★" + done.stars : "") + '</span>' +
+      '<span class="hqo-waves">' + s.waves.length + ' волн</span>' +
+      '<span class="hqo-mod">' + esc(m.name) + '</span>' +
+      '<span class="hqo-rep">+' + o.rep + ' репутации · старт ' + (20 + (m.bonus || 0) + logist) + ' ₽</span>' +
+      '<span class="hqo-cta">взять →</span></button>';
+  }).join("");
+
+  const docs = HQ_DOCTRINES.map(d => {
+    const got = hasDoctrine(d.id);
+    const can = holding.rep >= d.cost;
+    return '<button class="hq-doc' + (got ? " got" : "") + '" data-hq-doc="' + d.id + '"' +
+      (got || !can ? " disabled" : "") + '>' +
+      '<span class="hqd-name">' + esc(d.name) + '</span>' +
+      '<span class="hqd-desc">' + esc(d.desc) + '</span>' +
+      '<span class="hqd-cost">' + (got ? "изучена" : d.cost + " репутации") + '</span></button>';
+  }).join("");
+
+  const sites = Object.entries(HQ_SITES).map(([id, s]) => {
+    const c = holding.completed[id];
+    return '<span class="hq-site' + (c ? " done" : "") + '">' + svgIcon(HQ_ICON[id] || "building", 12) + esc(s.name) +
+      (c ? " · ★" + c.stars : "") + '</span>';
+  }).join("");
+
+  const kpi = (label, value, sub) => '<div class="hq-kpi"><div class="hk-l">' + esc(label) +
+    '</div><div class="hk-v">' + esc(String(value)) + '</div><div class="hk-s">' + esc(sub) + '</div></div>';
+
+  return pageTop("ШТАБ ХОЛДИНГА", "контракты, репутация и доктрины") +
+    '<div class="page-body">' +
+      '<div class="hq-hero">' +
+        '<div class="hq-rep-box">' +
+          '<div class="term-line"><span class="tl-p">HQ@SOC:~$</span> status<span class="tl-r">неделя ' + holding.week + '</span></div>' +
+          '<div class="hq-rep">' + holding.rep + '</div>' +
+          '<div class="hq-rep-l">репутация</div>' +
+          '<div class="cov-wrap" style="margin:10px 0 0"><div class="cov-l">площадок закрыто <b>' +
+            sitesDone + '/' + total + '</b></div><div class="cov-bar"><i style="width:' + pct + '%"></i></div></div>' +
+          (holding.activeContract
+            ? '<div class="hq-active"><b>Текущий контракт:</b> «' +
+              esc(HQ_SITES[holding.activeContract.site].name) + '» · <button class="linkbtn" data-act="page-back">продолжить</button></div>'
+            : "") +
+        '</div>' +
+        '<div class="hq-kpis">' +
+          kpi("КОНТРАКТЫ", (holding.contractsTaken || 0) + "/2", "на этой неделе") +
+          kpi("ПЛОЩАДКИ", sitesDone + "/" + total, "закрыто") +
+          kpi("ЦИКЛ", holding.cycles || 0, "пройдено") +
+          kpi("ДОКТРИНЫ", holding.doctrines.length + "/" + HQ_DOCTRINES.length, "изучено") +
+        '</div>' +
+      '</div>' +
+      '<div class="page-sec"><h2>Контракты</h2><p class="sec-sub">Два за неделю: неделя закроется после второго.</p>' +
+        '<div class="hq-offers">' + offerHtml + '</div></div>' +
+      '<div class="page-sec"><h2>Доктрины</h2><p class="sec-sub">Постоянные бонусы за репутацию.</p>' +
+        '<div class="hq-docs">' + docs + '</div></div>' +
+      '<div class="page-sec"><h2>Площадки</h2><p class="sec-sub">Закрой все пять — начнётся новый цикл.</p>' +
+        '<div class="hq-sites">' + sites + '</div></div>' +
+      '<div class="page-foot">' +
+        '<button class="btn ghost" data-act="smeny">К сменам</button>' +
+        '<button class="btn ghost" data-act="academy">Академия</button>' +
+        '<button class="btn primary" data-act="page-back">В игру</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function startPageHtml(){
+  const p = loadProfile();
+  const save = hasSave();
+  const campaigns = ["campaign", "stealth", "iron", "storm"].map(id => OPERATIONS[id]).filter(Boolean);
+  const endless = OPERATIONS.endless;
+  const shift = (op, rec) => {
+    if(!op) return "";
+    const b = stats.opBest[op.id] || {};
+    const st = stats.opStars[op.id] || 0;
+    const cur = state.selected && op.id === state.operation;
+    const best = (b.wave ? "рекорд: " + b.wave + " волн" : "ещё не начата") + (st ? " · ★" + st : "");
+    const opIcon = { campaign:"shield", stealth:"moon", iron:"bolt", storm:"red", endless:"layers" }[op.id] || "layers";
+    return '<button class="shift-card' + (rec ? " rec" : "") + (cur ? " current" : "") + '" data-page-op="' + op.id + '" style="--oc:' + op.accent + '">' +
+      (rec ? '<span class="sc-badge">начни здесь</span>' : "") +
+      (cur ? '<span class="sc-badge cur">выбрана</span>' : "") +
+      '<span class="sc-tag">' + svgIcon(opIcon, 12) + esc(op.tag) + '</span>' +
+      '<b>' + esc(op.full || op.name) + '</b>' +
+      '<span class="sc-desc">' + esc(op.desc) + '</span>' +
+      '<span class="sc-meta">' + (op.endless ? "∞ волн" : op.waves.length + " волн") + ' · старт ' +
+        (diff().start + op.startBonus) + ' ₽ · ' + esc(best) + '</span>' +
+      '<span class="sc-cta">' + (cur ? "Продолжить" : op.endless ? "Начать бесконечную" : "Начать кампанию") + ' →</span>' +
+    '</button>';
+  };
+  return pageTop("ВЫБОР СМЕНЫ", "С чего начнём?") +
+    '<div class="page-body">' +
+      '<div class="start-hero">' +
+        '<h1>' + (p ? "Привет, " + esc(p.name) : "Добро пожаловать") + '</h1>' +
+        '<p>Выбери смену. Новичкам — «Стабильность»: 30 волн, финал и разбор каждой волны. ' +
+          'Сменить смену можно в любой момент через меню.</p>' +
+        (state.selected ? '<div class="start-chosen">Выбрано: <b>' + esc(currentOp().name) +
+          '</b> · волна ' + (state.wave + 1) + (currentOp().endless ? "" : " / " + WAVES.length) + '</div>' : "") +
+        (save ? '<button class="btn primary" data-act="page-continue">Продолжить: ' +
+          esc(currentOp().name) + ' · волна ' + (state.wave + 1) + '</button>' : "") +
+      '</div>' +
+      '<div class="page-sec"><h2>Кампании</h2><p class="sec-sub">Смена с финалом и разбором каждой волны.</p>' +
+        '<div class="shift-grid">' + campaigns.map(op => shift(op, op.id === "campaign")).join("") + '</div>' +
+      '</div>' +
+      '<div class="page-sec"><h2>Бесконечный режим</h2><p class="sec-sub">Одна смена без конца: рекорд по волнам.</p>' +
+        '<div class="shift-grid">' + shift(endless) + '</div>' +
+      '</div>' +
+      '<div class="page-sec"><h2>Короткие режимы</h2><p class="sec-sub">По желанию — когда захочется разнообразия.</p>' +
+        '<div class="mode-mini">' +
+          '<button class="menu-btn' + (state.operation === "daily" ? " on" : "") + '" data-act="daily"><b>' + svgIcon("calendar", 15) + ' Ежедневный вызов</b><small>10 минут · одинаковые волны у всех</small></button>' +
+          '<button class="menu-btn" data-act="puzzles"><b>' + svgIcon("puzzle", 15) + ' Пазлы</b><small>тренировка за фиксированный бюджет</small></button>' +
+          '<button class="menu-btn" data-act="attacker"><b>' + svgIcon("red", 15) + ' Атакующий</b><small>игра за RED: найди слабое место</small></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="page-sec"><h2>Не уверен?</h2>' +
+        '<div class="card-grid">' +
+          card(svgIcon("layers"), "Узел → средство → волна", "Выбери узел, поставь средство, начни волну. Аудит уже подсвечивает узлы без защиты.") +
+          card(svgIcon("star"), "Совет Киры", "Кнопка «КИРА» в шапке — наставник: одна задача на волну и разбор результата.") +
+        '</div>' +
+        '<div class="page-foot"><button class="btn ghost" data-act="academy">Открыть Академию</button></div>' +
+      '</div>' +
+    '</div>';
+}
+
+function pageTop(title, sub){
+  return '<div class="page-top">' +
+    '<button class="page-back" data-act="page-back">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>' +
+      '<span>В игру</span></button>' +
+    '<div class="page-title">' + esc(title) + '<small>' + esc(sub) + '</small></div>' +
+    '<div class="page-top-right">' +
+      '<span class="hint" style="font-size:10px">волна ' + (state.wave + 1) + (currentOp().endless ? "" : " / " + WAVES.length) + '</span>' +
+    '</div>' +
+  '</div>';
+}
+
+function academyPageHtml(){
+  const atkCount = Object.keys(ATTACKS).length;
+  const toolCount = Object.keys(TOOLS).length;
+  const navItems = [
+    ["acad-soc", "pulse", "SOC", "4"],
+    ["acad-tools", "tools", "Средства", String(toolCount)],
+    ["acad-atk", "target", "Атаки", String(atkCount)],
+    ["acad-rules", "book", "Правила", "8"],
+    ["acad-learn", "play", "Обучение", "3"],
+  ];
+  const nav = '<aside class="acad-side">' + navItems.map(([id, icon, label, count], i) =>
+    '<button class="acad-nav-btn' + (i === 0 ? " on" : "") + '" data-scroll="' + id + '">' +
+      svgIcon(icon, 15) + '<span>' + label + '</span><span class="an-count">' + count + '</span></button>').join("") + '</aside>';
+
+  const learn =
+    '<div class="page-sec" id="acad-learn">' +
+      '<h2>Обучение</h2><p class="sec-sub">Пять минут — и ты понимаешь, что делать.</p>' +
+      '<div class="step-line"><span class="sl-n">1</span><span class="sl-t"><b>Выбери узел</b> на карте. Начни с «Периметра» — он подсвечен. Слева видно, кто идёт в волне.</span></div>' +
+      '<div class="step-line"><span class="sl-n">2</span><span class="sl-t"><b>Поставь средство</b> из арсенала: сначала узел, потом карточка средства и «Установить».</span></div>' +
+      '<div class="step-line"><span class="sl-n">3</span><span class="sl-t"><b>Жми «Начать волну»</b>. Защита снимает прочность атаки на каждом узле; прорыв бьёт по К/Ц/Д.</span></div>' +
+      '<div class="page-foot">' +
+        '<button class="btn primary" data-act="page-tutorial">Пройти обучение</button>' +
+        '<button class="btn ghost" data-act="page-first">Начать кампанию</button>' +
+      '</div>' +
+    '</div>';
+
+  const rules =
+    '<div class="page-sec" id="acad-rules">' +
+      '<h2>Правила</h2><p class="sec-sub">Коротко о том, как устроена смена.</p>' +
+      '<div class="card-grid">' +
+        card(svgIcon("layers"), "Узел → средство → волна", "Защита ставится на узлы. Атака идёт по цепочке узлов, и каждое средство на пути снимает её прочность.") +
+        card(svgIcon("shield"), "К/Ц/Д", "Конфиденциальность, целостность, доступность. Прорыв бьёт по одной из шкал; ноль — смена провалена.") +
+        card(svgIcon("coin"), "Бюджет и ремонт", "За волну платят. Ремонт возвращает +15 к каждой шкале. Чистая волна даёт бонус.") +
+        card(svgIcon("alert"), "Боссы", "Каждая пятая волна — босс: прочность выше, на половине HP вторая фаза, премия двойная.") +
+        card(svgIcon("bolt"), "Реакции Q/W/E", "Во время атаки: перехват, изоляция, резерв. По одному разу за волну.") +
+        card(svgIcon("target"), "Аудит", "Включён по умолчанию: подсвечивает узлы на маршруте без защиты. Клавиша A.") +
+        card(svgIcon("star"), "Звёзды", "Чистая волна и отказ от советов дают больше звёзд. Рекорды — в личном деле.") +
+        card(svgIcon("moon"), "Туман и события", "С 3-й волны детали скрыты: маршрут виден по плану, а контрмеры и расчёт защиты — разведка за 8 ₽ или совет Киры. Между волнами бывают события.") +
+      '</div>' +
+    '</div>';
+
+  const layerTitles = { net: "Сеть, улица, офис", cloud: "Облако и подрядчики", hw: "Аппаратный уровень" };
+  const atk = '<div class="page-sec" id="acad-atk">' +
+    '<h2>Атаки</h2><p class="sec-sub">' + atkCount + ' угроз: маршрут, урон и сильнейшие контрмеры.</p>' +
+    Object.entries(layerTitles).map(([layer, title]) => {
+      const rows = Object.entries(ATTACKS).filter(([, a]) => a.layer === layer).map(([id, a]) => {
+        const cnt = countersFor(id).map(([tid]) => TOOLS[tid].code).join(" · ") || "—";
+        return '<div class="atk-row">' +
+          '<span class="ar-code">' + esc(a.code) + '</span>' +
+          '<span class="ar-name">' + esc(a.name) + '</span>' +
+          '<span class="ar-path">' + esc(a.path.map(n => NODES[n].name).join(" → ")) + '</span>' +
+          '<span class="ar-dmg p-' + a.prop + '" title="Урон при прорыве">−' + a.dmg + ' ' + PROP[a.prop] + '</span>' +
+          '<span class="ar-cnt">' + esc(cnt) + '</span>' +
+        '</div>';
+      }).join("");
+      return '<div class="atk-block"><div class="atk-group">' + esc(title) + '</div>' + rows + '</div>';
+    }).join("") +
+  '</div>';
+
+  const tools = '<div class="page-sec" id="acad-tools">' +
+    '<h2>Средства</h2><p class="sec-sub">' + toolCount + ' средств: что ставить и за сколько.</p>' +
+    CAT_ORDER.filter(([id]) => id !== "all").map(([id, label]) => {
+      const list = Object.entries(TOOLS).filter(([, t]) => t.cat === id);
+      if(!list.length) return "";
+      const color = (CATS[id] || {}).color || "#5aa9ff";
+      return '<div class="cat-head"><i style="background:' + color + '"></i>' + esc(label) + '</div>' +
+        '<div class="tool-cards">' + list.map(([tid, t]) => {
+          const nodes = (t.allow || []).map(n => NODES[n].name);
+          const nodesText = nodes.slice(0, 3).join(", ") + (nodes.length > 3 ? "…" : "");
+          return '<div class="tool-card" style="--cc:' + color + '">' +
+            '<div class="tc-top"><span class="tc-code">' + esc(t.code) + '</span><span class="tc-cost">' + t.cost + ' ₽</span></div>' +
+            '<div class="tc-name">' + esc(t.name) + '</div>' +
+            '<div class="tc-eff">' + esc(effLine(t)) + '</div>' +
+            (nodesText ? '<div class="tc-nodes">узлы: ' + esc(nodesText) + '</div>' : "") +
+          '</div>';
+        }).join("") + '</div>';
+    }).join("") +
+  '</div>';
+
+  const m = socMetrics();
+  const riskClass = m.risk >= 65 ? " bad" : m.risk >= 35 ? " warn" : "";
+  const wave = WAVES[state.wave];
+  const socRows = wave ? wave.atk.map(t => {
+    const a = ATTACKS[t];
+    const def = a.path.reduce((s, id) => s + nodeDamage(id, t), 0);
+    const hp = Math.max(1, Math.round(a.hp * wave.hp));
+    const ok = def >= hp;
+    return '<div class="soc-row"><span>' + esc(a.code + " · " + a.name) + '</span><span class="' + (ok ? "ok" : "bad") + '">' +
+      (ok ? "остановится" : "нет покрытия") + ' · ' + def + '/' + hp + '</span></div>';
+  }).join("") : '<p class="none">Все волны позади.</p>';
+  const socChips = Object.entries(CATS).map(([id, c]) => {
+    const n = m.catCount[id] || 0;
+    return '<span class="soc-chip' + (n ? "" : " hot") + '">' + esc(c.name) + ': ' + n + '</span>';
+  }).join("");
+  const soc = '<div class="page-sec" id="acad-soc">' +
+    '<div class="term-line"><span class="tl-p">SOC@PERIMETER:~$</span> monitor --live<span class="tl-r">online</span></div>' +
+    '<h2>SOC-панель</h2><p class="sec-sub">Риск, покрытие и TTP — по фактически установленным средствам.</p>' +
+    '<div class="soc-grid">' +
+      '<div class="soc-kpi' + riskClass + '"><div class="sk-l">RISK SCORE</div><div class="sk-v">' + m.risk + '/100</div><div class="sk-s">' + (m.risk >= 65 ? "высокий" : m.risk >= 35 ? "умеренный" : "контролируемый") + '</div></div>' +
+      '<div class="soc-kpi"><div class="sk-l">CONTROL COVERAGE</div><div class="sk-v">' + m.coverage + '%</div><div class="sk-s">' + m.tools.size + ' средств установлено</div></div>' +
+      '<div class="soc-kpi' + (m.exposed ? " warn" : "") + '"><div class="sk-l">EXPOSED TTP</div><div class="sk-v">' + m.exposed + '</div><div class="sk-s">' + (m.exposed ? "требуют внимания" : "текущая волна закрыта") + '</div></div>' +
+      '<div class="soc-kpi"><div class="sk-l">ASSET COVERAGE</div><div class="sk-v">' + m.nodesCovered + '/' + m.nodesTotal + '</div><div class="sk-s">узлов с защитой</div></div>' +
+    '</div>' +
+    '<div class="cov-wrap"><div class="cov-l">покрытие контролей <b>' + m.coverage + '%</b></div>' +
+      '<div class="cov-bar"><i style="width:' + m.coverage + '%"></i></div></div>' +
+    '<div class="soc-sec"><h3>КОНТРОЛИ ПО КАТЕГОРИЯМ</h3><div class="soc-chips">' + socChips + '</div></div>' +
+    '<div class="soc-sec"><h3>ТЕКУЩАЯ ВОЛНА</h3>' + socRows + '</div>' +
+    '<div class="soc-sec"><h3>СООТВЕТСТВИЕ</h3>' +
+      '<div class="soc-row"><span>NIST CSF 2.0 · PR.AA / PR.PS / DE.CM</span><span>' + (m.catCount.net + m.catCount.host + m.catCount.auth + m.catCount.data) + ' контр.</span></div>' +
+      '<div class="soc-row"><span>ISO/IEC 27001:2022 · A.5 / A.8 / A.11</span><span>' + (m.catCount.phys + m.catCount.hw + m.catCount.org) + ' контр.</span></div>' +
+      '<div class="soc-row"><span>CIS Controls v8 · 4 / 5 / 12 / 13</span><span>' + (m.catCount.net + m.catCount.phys + m.catCount.data + m.catCount.org) + ' контр.</span></div>' +
+    '</div>' +
+  '</div>';
+
+  return pageTop("АКАДЕМИЯ", "Всё об игре в одном месте") +
+    '<div class="page-body">' +
+      '<div class="page-hero"><h1>Академия</h1>' +
+        '<p>Правила, обучение, справочник атак и средств, SOC-панель. Читай по порядку или прыгай в нужный раздел.</p>' +
+        '<div class="hero-stats">' +
+          '<div><b>6</b><span>контуров</span></div>' +
+          '<div><b>' + atkCount + '</b><span>атак</span></div>' +
+          '<div><b>' + toolCount + '</b><span>средств</span></div>' +
+          '<div><b>12</b><span>пазлов</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="acad-search"><input id="acadSearch" type="search" placeholder="Поиск: эксплойт, WAF, периметр, шифровальщик…" autocomplete="off" spellcheck="false">' +
+        '<span class="acad-search-hint" id="acadSearchHint"></span></div>' +
+      '<div class="acad-layout">' + nav +
+        '<div class="acad-main">' + soc + tools + atk + rules + learn + '</div>' +
+      '</div>' +
+      '<div class="page-foot"><button class="btn primary" data-act="page-back">Понятно, назад</button></div>' +
+    '</div>';
+}
+
+function card(icon, title, text){
+  return '<div class="sec-card"><span class="sc-ico">' + icon + '</span><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>';
+}
+
+function filterAcademy(value){
+  const q = String(value || "").trim().toLowerCase();
+  let atk = 0, tools = 0;
+  document.querySelectorAll("#acad-atk .atk-block").forEach(block => {
+    let n = 0;
+    block.querySelectorAll(".atk-row").forEach(row => {
+      const hit = !q || row.innerText.toLowerCase().includes(q);
+      row.style.display = hit ? "" : "none";
+      if(hit) n++;
+    });
+    block.style.display = n ? "" : "none";
+    atk += n;
+  });
+  document.querySelectorAll("#acad-tools .cat-head").forEach(head => {
+    const wrap = head.nextElementSibling;
+    if(!wrap || !wrap.classList.contains("tool-cards")) return;
+    let n = 0;
+    wrap.querySelectorAll(".tool-card").forEach(cardEl => {
+      const hit = !q || cardEl.innerText.toLowerCase().includes(q);
+      cardEl.style.display = hit ? "" : "none";
+      if(hit) n++;
+    });
+    head.style.display = n ? "" : "none";
+    wrap.style.display = n ? "" : "none";
+    tools += n;
+  });
+  const hint = document.getElementById("acadSearchHint");
+  if(hint) hint.textContent = q ? "атаки: " + atk + " · средства: " + tools : "";
+}
+
+function profilePageHtml(){
+  const p = loadProfile();
+  const pName = p ? p.name : "Стажёр";
+  const rank = rankFor(stats);
+  const joined = p && p.createdAt ? new Date(p.createdAt).toLocaleDateString("ru-RU", { day:"2-digit", month:"long", year:"numeric" }) : "—";
+  const got = Object.keys(ACHIEVEMENTS).filter(id => stats.achievements[id]).length;
+  const tabs = [["main","Обзор","pulse"],["ach","Достижения","star"],["set","Настройки","sliders"]];
+  const starTotal = starSum();
+  const solvedPz = stats.puzzles ? Object.keys(stats.puzzles).length : 0;
+  const dailyToday = stats.daily ? stats.daily[todayKey()] : null;
+
+  const overview =
+    '<div class="page-sec"><h2>Статистика</h2><p class="sec-sub">За всё время в этом браузере.</p>' +
+      '<div class="stat-grid">' +
+        stat("Побед", stats.wins || 0) + stat("Лучший счёт", stats.bestScore || 0) +
+        stat("Рекорд волн", stats.bestWave || 0) + stat("Отбито атак", stats.stopped || 0) +
+        stat("Советов Киры", stats.hints || 0) + stat("Звёзды смен", starTotal) +
+        stat("Пазлы", solvedPz + "/" + PUZZLES.length) + stat("Достижения", got + "/" + Object.keys(ACHIEVEMENTS).length) +
+      '</div>' +
+    '</div>' +
+    '<div class="page-sec"><h2>Текущая смена</h2>' +
+      '<div class="stat-grid">' +
+        stat("Кампания", currentOp().name) +
+        stat("Волна", (state.wave + 1) + (currentOp().endless ? "" : " / " + WAVES.length)) +
+        stat("Бюджет", state.budget + " ₽") +
+        stat("К/Ц/Д", state.cia.c + "/" + state.cia.i + "/" + state.cia.a) +
+        stat("Советов за смену", state.hintsUsed || 0) +
+        stat("Штаб", holding.rep + " реп. · нед. " + holding.week) +
+        stat("Ежедневный", dailyToday ? dailyToday.waves + " волн" : "—") +
+        stat("Контракты", Object.keys(holding.completed).length + "/5") +
+      '</div>' +
+    '</div>' +
+    '<div class="page-sec"><h2>Рекорды кампаний</h2>' +
+      Object.values(OPERATIONS).filter(op => !op.holding).map(op => {
+        const b = stats.opBest[op.id] || { wave: 0, score: 0 };
+        const st = stats.opStars[op.id] || 0;
+        return '<div class="soc-row"><span>' + esc(op.name) + '</span><span>' +
+          (b.wave || 0) + ' волн · ' + (b.score || 0) + ' очк.' + (st ? ' · ★ ' + st : '') + '</span></div>';
+      }).join("") +
+    '</div>';
+
+  const ach = '<div class="page-sec"><h2>Достижения</h2><p class="sec-sub">' + got + ' из ' + Object.keys(ACHIEVEMENTS).length + ' открыто.</p>' +
+    '<div class="ach-grid">' + Object.entries(ACHIEVEMENTS).map(([id, a]) => {
+      const has = !!stats.achievements[id];
+      return '<div class="ach-card' + (has ? " got" : "") + '"><b>' + (has ? "✓ " : "○ ") + esc(a.name) + '</b><span>' + esc(a.desc) + '</span></div>';
+    }).join("") + '</div></div>';
+
+  const sw = (k) => '<button class="switch ' + (settings[k] ? "on" : "") + '" data-toggle="' + k +
+    '" role="switch" aria-checked="' + !!settings[k] + '" title="' + (settings[k] ? "Выкл" : "Вкл") + '"></button>';
+  const seg = (k, opts) => '<div class="seg">' + opts.map(([v, l]) =>
+    '<button class="' + (String(settings[k]) === String(v) ? "on" : "") + '" data-set="' + k +
+    '" data-val="' + v + '">' + l + '</button>').join("") + '</div>';
+  const setRow = (label, desc, ctl) => '<div class="set-row"><div><div class="set-label">' + esc(label) + '</div>' +
+    '<div class="set-desc">' + esc(desc) + '</div></div><div class="set-ctl">' + ctl + '</div></div>';
+  const setGroup = (title, rows) => '<div class="set-group">' + esc(title) + '</div>' +
+    '<div class="set-wrap">' + rows + '</div>';
+  const set =
+    '<div class="page-sec"><h2>Настройки</h2><p class="sec-sub">Применяются сразу.</p>' +
+      setGroup("Звук и атмосфера",
+        setRow("Звук", "Сигналы установки, попаданий и прорывов.", sw("sound")) +
+        setRow("Эмбиент", "Тихий фон пульта, усиливается во время атаки.", sw("music")) +
+        setRow("Голос Киры", "Синтез речи для ключевых событий. Экспериментально.", sw("voice"))) +
+      setGroup("Смена",
+        setRow("Скорость анимаций", "Как быстро идёт атака по узлам.", seg("anim", [["0.7","Медленно"],["1","Норма"],["1.6","Быстро"]])) +
+        setRow("Советы и подсказки", "Совет Киры и отметки рекомендаций.", sw("hints")) +
+        setRow("Сложность", "Меняет бюджет, урон и стоимость ремонта.", seg("difficulty", [["easy","Лёгкая"],["normal","Обычная"],["hard","Сложная"]])) +
+        setRow("Автосохранение", "Продолжать с той же волны после закрытия.", sw("autosave"))) +
+      setGroup("Интерфейс",
+        setRow("Визуальные эффекты", "Вспышки, тряска карты, баннеры волн.", sw("effects")) +
+        setRow("Камера за атакой", "Переключать контур вслед за маршрутом.", sw("follow")) +
+        setRow("Быстрые кнопки", "Вернуть иконки в шапку. Для опытных.", sw("quickbar")) +
+        setRow("Меньше движения", "Отключить частицы, тряску и переходы.", sw("reduceMotion")) +
+        setRow("Высокий контраст", "Ярче границы и текст, крупнее акценты.", sw("highContrast")) +
+        setRow("CRT-развёртка", "Сканлайны старого терминала.", sw("crt"))) +
+    '</div>';
+
+  return pageTop("ЛИЧНОЕ ДЕЛО", pName + " · " + rank) +
+    '<div class="page-body">' +
+      '<div class="prof-hero">' +
+        '<div class="prof-ava">' + esc(profileInitial(pName)) + '</div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="term-line" style="margin-bottom:2px"><span class="tl-p">PROFILE@SOC:~$</span> whoami<span class="tl-r">' + esc(rank) + '</span></div>' +
+          '<div class="prof-name">' + esc(pName) + '</div>' +
+          '<div class="prof-rank">' + esc(rank) + '</div>' +
+          '<div class="prof-sub">в системе с ' + esc(joined) + ' · смена: ' + esc(currentOp().name) + '</div></div>' +
+      '</div>' +
+      '<div class="prof-tabs">' + tabs.map(([id, label, icon]) =>
+        '<button class="prof-tab' + (PAGE.tab === id ? " on" : "") + '" data-ptab="' + id + '">' +
+        svgIcon(icon, 13) + label + '</button>').join("") + '</div>' +
+      (PAGE.tab === "ach" ? ach : PAGE.tab === "set" ? set : overview) +
+      '<div class="page-foot">' +
+        '<button class="btn ghost" data-act="rename">Сменить имя</button>' +
+        '<button class="btn ghost" data-act="page-tutorial">Обучение</button>' +
+        '<button class="btn ghost" data-act="about">О игре</button>' +
+        '<button class="btn ghost" data-act="profile-reset">Сбросить профиль</button>' +
+        '<button class="btn primary" data-act="page-back">Назад</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function stat(label, value){
+  return '<div class="stat-tile"><div class="st-l">' + esc(label) + '</div><div class="st-v">' + esc(String(value)) + '</div></div>';
+}
+
 let pendingOp = null;
-let pendingDifficulty = false, pendingDifficultyOp = null;
+let pendingDifficulty = false, pendingDifficultyOp = null, pendingDifficultyTutorial = false;
+
+/* ============================ МЕНЮ И БЫСТРЫЕ КНОПКИ ============================ */
+
+function renderQuickBar(){
+  const box = document.getElementById("quickBar");
+  if(!box) return;
+  if(!settings.quickbar){ box.innerHTML = ""; return; }
+  const icon = (act, label, title) =>
+    '<button class="btn ghost icon" data-act="' + act + '" title="' + esc(title) + '">' + label + '</button>';
+  box.innerHTML =
+    icon("kira", "✦", "Кира: совет и счётчик") +
+    icon("profile", "◉", "Личное дело") +
+    icon("undo", "↶", "Отменить действие (Ctrl+Z)") +
+    icon("hq", "⌂", "Штаб холдинга (G)") +
+    icon("ops", "▦", "Операции (O)") +
+    icon("soc", "◫", "SOC-панель (I)") +
+    icon("help", "?", "Правила (H)") +
+    icon("settings", "⚙", "Настройки (S)");
+}
+
+function menuModal(){
+  const p = loadProfile();
+  const save = hasSave();
+  const cur = save ? currentOp().name + " · волна " + Math.min(state.wave + 1, WAVES.length) : null;
+  const tile = (act, icon, title, sub) =>
+    '<button class="menu-tile" data-act="' + act + '">' +
+      '<span class="mt-ico">' + svgIcon(icon, 19) + '</span>' +
+      '<span class="mt-txt"><b>' + title + '</b><small>' + esc(sub) + '</small></span>' +
+      '<span class="mt-arrow">→</span>' +
+    '</button>';
+  openModal(
+    '<div class="menu-shell">' +
+      '<div class="kicker">МЕНЮ</div>' +
+      '<h2>' + esc(p ? p.name : "Стажёр") + '</h2>' +
+      '<p class="none">' + (save ? "Смена: " + esc(cur) : "Смена не начата. Начни с кампании «Стабильность» — дальше разберёшься по ходу.") + '</p>' +
+      '<div class="menu-primary">' +
+        (save
+          ? '<button class="btn primary wide" data-act="resume-game">Продолжить: ' + esc(cur) + '</button>'
+          : '<button class="btn primary wide" data-act="first-start">Начать кампанию</button>') +
+      '</div>' +
+      '<div class="menu-list">' +
+        tile("smeny", "layers", "Смены", "кампании, бесконечный, короткие режимы") +
+        tile("academy", "book", "Академия", "правила, обучение, атаки, средства, SOC") +
+        tile("profile", "user", "Личное дело", "статистика, достижения, настройки") +
+      '</div>' +
+      '<div class="modal-actions" style="justify-content:center">' +
+        '<button class="btn ghost" data-act="close">Закрыть</button>' +
+      '</div>' +
+      '<div class="menu-note">Клавиши: O — смены, G — штаб, I — SOC, C — атаки, H — правила, S — настройки, T — совет, M — меню.</div>' +
+      '<div class="menu-links"><button class="linkbtn" data-act="about">О игре</button>' +
+        '<button class="linkbtn" data-act="diagnostics">Диагностика</button></div>' +
+    '</div>',
+    true
+  );
+}
+
+function academyModal(){
+  const item = (act, icon, title, sub) =>
+    '<button class="menu-btn" data-act="' + act + '"><b>' + icon + " " + title + '</b><small>' + esc(sub) + '</small></button>';
+  openModal(
+    '<div class="kicker">АКАДЕМИЯ · БАЗА ЗНАНИЙ</div>' +
+    '<h2>Помощь и обучение</h2>' +
+    '<p class="none">Всё, что нужно, чтобы разобраться — в одном месте. Можно заходить в любой момент.</p>' +
+    '<div class="menu-grid">' +
+      item("tutorial", "◎", "Обучение", "5 минут по шагам, с подсказками на экране") +
+      item("help", "?", "Правила", "как устроены волны, защита и ресурсы") +
+      item("codex", "▤", "Атаки", "29 угроз: маршруты и контрмеры") +
+      item("tools", "⚒", "Средства", "35 средств по категориям и цене") +
+      item("soc", "◫", "SOC-панель", "риск, покрытие, TTP и соответствие") +
+      item("kira", "✦", "Кира", "наставник: даст задачу и разбор") +
+    '</div>' +
+    '<div class="modal-actions"><button class="btn primary" data-act="close">Закрыть</button></div>',
+    true
+  );
+}
+
+function aboutModal(){
+  openModal(
+    '<div class="kicker">О ИГРЕ</div>' +
+    '<h2>ПЕРИМЕТР 4.0</h2>' +
+    '<p>Тактическая игра про защиту SOC: шесть контуров, 29 атак, 39 средств, холдинг и режимы.</p>' +
+    '<div class="res-row"><span>Авторы</span><span class="ok">otlejal и Lirege</span></div>' +
+    '<div class="res-row"><span>Версия</span><span class="ok">4.0 «Живой контур»</span></div>' +
+    '<div class="res-row"><span>Технологии</span><span>HTML · CSS · Canvas · WebAudio · PWA</span></div>' +
+    '<div class="res-row"><span>Управление</span><span>мышь · клавиатура · тач</span></div>' +
+    '<div class="res-row"><span>Данные</span><span>только в этом браузере</span></div>' +
+    '<div class="lesson"><b>СПАСИБО</b>Тем, кто тестировал смены и присылал баги.</div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="diagnostics">Диагностика</button>' +
+      '<button class="btn primary" data-act="close">Закрыть</button>' +
+    '</div>',
+    true
+  );
+}
+
+function diagnosticsText(){
+  const errs = (window.__PERR || []).slice(-10).join("\n") || "нет";
+  return [
+    "ПЕРИМЕТР 4.0 · диагностика",
+    "op: " + state.operation + " (" + currentOp().name + ")",
+    "wave: " + (state.wave + 1) + " phase: " + state.phase,
+    "budget: " + Math.round(state.budget) + " cia: " + state.cia.c + "/" + state.cia.i + "/" + state.cia.a,
+    "placed: " + installedTotal() + " hints: " + (state.hintsUsed || 0),
+    "trail: " + (state.trail || []).map(t => t.node).join(",") + " enc: " + (state.encrypted || []).join(","),
+    "screen: " + window.innerWidth + "x" + window.innerHeight + " dpr " + (window.devicePixelRatio || 1),
+    "ua: " + navigator.userAgent,
+    "errors:\n" + errs,
+  ].join("\n");
+}
+function copyDiagnostics(){
+  const text = diagnosticsText();
+  const done = () => toast("Диагностика скопирована.", "ok");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+
+function toolsModal(){
+  const cats = CAT_ORDER.filter(([id]) => id !== "all");
+  const body = cats.map(([id, label]) => {
+    const list = Object.entries(TOOLS).filter(([, t]) => t.cat === id);
+    if(!list.length) return "";
+    const rows = list.map(([tid, t]) =>
+      '<div class="tool-row">' +
+        '<span class="tr-code">' + esc(t.code) + '</span>' +
+        '<span class="tr-name">' + esc(t.name) + '</span>' +
+        '<span class="tr-cost">' + t.cost + ' ₽</span>' +
+        '<span class="tr-eff">' + esc(effLine(t)) + '</span>' +
+      '</div>').join("");
+    return '<div class="kicker" style="margin-top:10px">' + esc(label) + '</div>' + rows;
+  }).join("");
+  openModal(
+    '<div class="kicker">СРЕДСТВА ЗАЩИТЫ</div>' +
+    '<h2>Арсенал</h2>' +
+    '<p class="none">Цена и эффекты. Устанавливать — на узлах карты: сначала выбери узел, потом средство.</p>' +
+    body +
+    '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="codex">К атакам</button>' +
+      '<button class="btn primary" data-act="close">Закрыть</button>' +
+    '</div>',
+    true
+  );
+}
+
+function modesModal(){
+  openModal(
+    '<div class="kicker">РЕЖИМЫ</div>' +
+    '<h2>Короткие форматы</h2>' +
+    '<p class="none">Это не обязательно к прохождению. Загляни, когда захочется разнообразия.</p>' +
+    '<div class="menu-grid">' +
+      '<button class="menu-btn" data-act="daily"><b>' + svgIcon("calendar", 15) + ' Ежедневный вызов</b><small>10 минут в день · одинаковые волны у всех</small></button>' +
+      '<button class="menu-btn" data-act="puzzles"><b>' + svgIcon("puzzle", 15) + ' Пазлы</b><small>тренировка · защити узел за фиксированный бюджет</small></button>' +
+      '<button class="menu-btn" data-act="attacker"><b>' + svgIcon("red", 15) + ' Атакующий</b><small>игра за RED · найди, что пробьёт защиту</small></button>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="ops">← Кампании</button>' +
+      '<button class="btn primary" data-act="close">Закрыть</button>' +
+    '</div>',
+    true
+  );
+}
+
+function toggleLog(){}
 
 function whatsNewModal(){
   openModal(
-    '<div class="kicker">ПЕРИМЕТР · ВЕРСИЯ 3.5</div>' +
+    '<div class="kicker">ПЕРИМЕТР · ВЕРСИЯ 4.0</div>' +
     '<h2>«Живой контур»</h2>' +
-    '<p class="none">Если видишь кнопку <b>АУДИТ</b> над картой и бегущую строку под ней — версия 3.5 активна.</p>' +
-    '<div class="res-row"><span>Зум и панорама</span><span class="ok">+/− · сброс · мышь и палец</span></div>' +
-    '<div class="res-row"><span>Живая карта</span><span class="ok">частицы, щиты, кино-интро</span></div>' +
-    '<div class="res-row"><span>Босс-волны</span><span class="ok">каждая 5-я · вторая фаза · ×2 премия</span></div>' +
-    '<div class="res-row"><span>Реактивные карты</span><span class="ok">Q · W · E во время атаки</span></div>' +
-    '<div class="res-row"><span>Панель атаки</span><span class="ok">HP-бар, узел, «далее: …»</span></div>' +
-    '<div class="res-row"><span>Камера следует за атакой</span><span class="ok">автопереход между контурами</span></div>' +
-    '<div class="res-row"><span>Характер атак</span><span class="ok">нагрузка · шифрование · доверие · закладки</span></div>' +
-    '<div class="res-row"><span>Синергии</span><span class="ok">пары средств: +1 к урону</span></div>' +
-    '<div class="res-row"><span>Маршруты атак</span><span class="ok">всегда видны · режим в настройках</span></div>' +
-    '<div class="res-row"><span>События</span><span class="ok">выбор между волнами</span></div>' +
-    '<div class="res-row"><span>Штаб холдинга</span><span class="ok">контракты · репутация · доктрины</span></div>' +
-    '<div class="res-row"><span>Облако (3.4)</span><span class="ok">6-й контур · 4 атаки · 4 средства</span></div>' +
-    '<div class="res-row"><span>Режимы (3.5)</span><span class="ok">daily · 12 пазлов · атакующий</span></div>' +
-    '<div class="res-row"><span>Мобильная раскладка</span><span class="ok">карта сверху · крупные кнопки</span></div>' +
-    '<div class="res-row"><span>PWA / офлайн</span><span class="ok">устанавливается · работает без сети</span></div>' +
-    '<div class="res-row"><span>Баланс endless</span><span class="ok">рост атак · боссы по уровню</span></div>' +
-    '<div class="res-row"><span>Звёзды волн</span><span class="ok">до 3 за чистую волну без советов</span></div>' +
-    '<div class="res-row"><span>Аудит дыр</span><span class="ok">клавиша A — узлы без защиты</span></div>' +
-    '<div class="res-row"><span>Эмбиент и голос</span><span class="ok">в настройках ⚙</span></div>' +
-    '<div class="res-row"><span>Карточка результата</span><span class="ok">PNG после победы или провала</span></div>' +
-    '<div class="lesson"><b>С ЧЕГО НАЧАТЬ</b>Нажми «Начать волну»: увидишь кино-заставку и док реактивных действий. ' +
-      'Поставь пару средств на узлы — вокруг них появятся щиты. На 5-й волне придёт первый босс.</div>' +
+    '<p class="none">Релиз 4.0: понятные мультиконтуры, шифровальщик с настоящими ENC-метками, единый терминальный стиль и доступность.</p>' +
+    '<div class="res-row"><span>Мультиконтуры</span><span class="ok">камера с входа · портал · след · очередь</span></div>' +
+    '<div class="res-row"><span>Порядок атак</span><span class="ok">маршрут и номера без совета · камера по контурам</span></div>' +
+    '<div class="res-row"><span>Реакции</span><span class="ok">только босс-волны · пауза и одна реакция</span></div>' +
+    '<div class="res-row"><span>Сложность</span><span class="ok">попап при старте кампании</span></div>' +
+    '<div class="res-row"><span>Карта</span><span class="ok">зум +/−/⟲ · панорама мышью и пальцем</span></div>' +
+    '<div class="res-row"><span>Мобильная версия</span><span class="ok">safe-area · масштаб над панелями</span></div>' +
+    '<div class="res-row"><span>Шифровальщик</span><span class="ok">ENC-метки · блок слотов · бэкап</span></div>' +
+    '<div class="res-row"><span>Маршрут</span><span class="ok">полоса пути и цель атаки</span></div>' +
+    '<div class="res-row"><span>Стиль</span><span class="ok">терминальные модалки · переходы</span></div>' +
+    '<div class="res-row"><span>Доступность</span><span class="ok">меньше движения · высокий контраст</span></div>' +
+    '<div class="res-row"><span>Релиз</span><span class="ok">о игре · диагностика · PWA-обновление</span></div>' +
+    '<div class="lesson"><b>ЧТО СМОТРЕТЬ</b>Начни волну: над картой появится маршрут и очередь атак. ' +
+      'Когда атака уходит в другой контур — портал покажет переход, а след останется на узлах.</div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="help">Правила</button>' +
       '<button class="btn primary" data-act="close">Понятно</button>' +
@@ -5065,50 +6363,30 @@ function operationsModal(){
         (best.score ? " · " + best.score + " очков" : "") +
         (opStars ? " · ★ " + opStars : "") + '</div>'
       : "";
-    return '<button class="op' + cur + (op.endless ? " op-endless" : "") + '" data-op="' + op.id + '" style="--oc:' + op.accent + '">' +
+    return '<button class="op' + cur + (op.endless ? " op-endless" : "") + (op.id === "campaign" ? " rec" : "") + '" data-op="' + op.id + '" style="--oc:' + op.accent + '">' +
       '<div class="op-top"><span class="op-name">' + esc(op.name) + '</span>' +
       '<span class="op-waves">' + (op.endless ? "∞ волн" : op.waves.length + ' волн') + '</span></div>' +
-      '<div class="op-tag">' + esc(op.tag) + '</div>' +
+      '<div class="op-tag">' + esc(op.tag) + (op.id === "campaign" ? " · начни здесь" : "") + '</div>' +
       '<div class="op-desc">' + esc(op.desc) + '</div>' +
       '<div class="op-bonus">' + esc(bonus.join(" · ")) + '</div>' +
       bestLine +
       '<div class="op-meta">' + (cur ? "текущая операция" : "начать →") + '</div></button>';
-  }).join("");
-  const ach = Object.keys(ACHIEVEMENTS).map(id => {
-    const got = !!stats.achievements[id];
-    return '<span class="ach ' + (got ? "got" : "locked") + '" title="' + esc(ACHIEVEMENTS[id].desc) + '">' +
-      (got ? "✓ " : "") + esc(ACHIEVEMENTS[id].name) + '</span>';
   }).join("");
   const statLine = (stats.wins || stats.bestScore)
     ? '<div class="stats-line">Побед: ' + stats.wins + ' · лучший счёт: ' + stats.bestScore +
       ' · рекорд волн: ' + stats.bestWave + ' · отбито атак: ' + stats.stopped +
       ' · подсказок: ' + (stats.hints || 0) + '</div>'
     : '';
-  const dailyToday = stats.daily ? stats.daily[todayKey()] : null;
-  const solvedPz = stats.puzzles ? Object.keys(stats.puzzles).length : 0;
 
   openModal(
-    '<div class="kicker">ОПЕРАЦИИ · РЕЖИМЫ</div>' +
-    '<h2>Выберите операцию</h2>' +
-    '<p class="none">Сюжетные операции — конечная смена с финалом. Бесконечный режим — одна смена без конца: рекорд по волнам.</p>' +
+    '<div class="kicker">КАМПАНИИ</div>' +
+    '<h2>С чего начать?</h2>' +
+    '<p class="none">Новичкам — «Стабильность»: 30 волн, финал и разбор каждой волны. Остальные кампании — когда освоишься. Бесконечный режим — рекорд по волнам без конца.</p>' +
     '<div class="ops">' + cards + '</div>' +
     statLine +
-    '<div class="kicker" style="margin-top:14px">РЕЖИМЫ</div>' +
-    '<div class="mode-row">' +
-      '<button class="btn ghost" data-act="daily" title="12 волн, одинаковый seed для всех">Ежедневный вызов' +
-        (dailyToday ? " · " + dailyToday.waves + " волн" + (dailyToday.done ? " ✓" : "") : "") + '</button>' +
-      '<button class="btn ghost" data-act="puzzles" title="12 задач: защити за фиксированный бюджет">Пазлы · ' +
-        solvedPz + '/' + PUZZLES.length + '</button>' +
-      '<button class="btn ghost" data-act="attacker" title="Сыграй за RED: найди пробивающую атаку">Атакующий</button>' +
-    '</div>' +
-    '<div class="kicker" style="margin-top:14px">ДОСТИЖЕНИЯ</div>' +
-    '<div class="ach-line">' + ach + '</div>' +
     '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="modes">Другие режимы</button>' +
       '<button class="btn ghost" data-act="hq">Штаб</button>' +
-      '<button class="btn ghost" data-act="modes">Режимы</button>' +
-      '<button class="btn ghost" data-act="help-start">Как играть</button>' +
-      '<button class="btn ghost" data-act="codex">Справочник</button>' +
-      '<button class="btn ghost" data-act="settings">Настройки</button>' +
       '<button class="btn primary" data-act="close">Закрыть</button>' +
     '</div>',
     true
@@ -5136,7 +6414,7 @@ function modeModal(){
         '<span class="mc-foot">∞ волн · рекорд в личном деле</span>' +
       '</button>' +
     '</div>' +
-    '<div class="mode-note">Режим можно сменить в настройках (⚙) — это начнёт новую смену.</div>' +
+    '<div class="mode-note">Режим можно сменить в любой момент через «▦» или личное дело.</div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="profile">Личное дело</button>' +
       '<button class="btn ghost" data-act="help-start">Как играть</button>' +
@@ -5272,16 +6550,68 @@ function selectOperation(id){
       '<div class="kicker">СМЕНА ОПЕРАЦИИ</div>' +
       '<h2>Начать «' + esc(op.name) + '»?</h2>' +
       '<p>Текущий прогресс и расстановка защиты будут сброшены. ' +
-        (op.endless ? 'Бесконечная смена: волны идут, пока жив периметр.' : 'В операции ' + op.waves.length + ' волн.') + '</p>' +
+        'В операции ' + op.waves.length + ' волн.</p>' +
       '<div class="modal-actions">' +
-        '<button class="btn ghost" data-act="ops">Отмена</button>' +
+        '<button class="btn ghost" data-act="close">Отмена</button>' +
         '<button class="btn danger" data-act="confirm-op">Начать</button>' +
       '</div>',
       true
     );
     return;
   }
-  resetGame(id);
+  if(op.holding || op.daily || op.puzzle){ resetGame(id); return; }
+  difficultyModal(id);
+}
+
+/* Сложность при старте новой смены. */
+function difficultyCard(id, accent, tag){
+  const d = DIFFICULTY[id];
+  const cur = settings.difficulty === id;
+  return '<button class="op' + (cur ? " current" : "") + '" data-diff="' + id + '" style="--oc:' + accent + '">' +
+    '<div class="op-top"><span class="op-name">' + esc(d.name) + '</span>' +
+      '<span class="op-waves">' + d.start + ' ₽</span></div>' +
+    '<div class="op-tag">' + esc(tag) + '</div>' +
+    '<div class="op-desc">' + esc(d.desc) + '</div>' +
+    '<div class="op-bonus">урон ×' + d.dmg.toFixed(2) + ' · ремонт ' + d.repairCost + ' ₽ · за волну ' + d.reward + ' ₽</div>' +
+    '<div class="op-meta">' + (cur ? "выбрана сейчас · начать →" : "выбрать и начать →") + '</div>' +
+  '</button>';
+}
+
+function difficultyModal(opId, opts){
+  pendingDifficulty = true;
+  pendingDifficultyOp = opId || null;
+  pendingDifficultyTutorial = !!(opts && opts.tutorial);
+  openModal(
+    '<div class="kicker">НОВАЯ СМЕНА · SOC «СТАБИЛЬНОСТЬ-С»</div>' +
+    '<h2>С какой сложностью работаем?</h2>' +
+    '<p>Сложность задаёт стартовый бюджет, урон атак и стоимость ремонта. Позже её можно сменить в настройках, но бюджет уже начатой смены не пересчитывается.</p>' +
+    '<div class="ops">' +
+      difficultyCard("easy", "#3ddc84", "Разминка") +
+      difficultyCard("normal", "#5aa9ff", "Сбалансированно") +
+      difficultyCard("hard", "#ff7a5a", "Испытание") +
+    '</div>' +
+    '<p class="none">Щёлкните карточку — смена начнётся сразу.' +
+      (pendingDifficultyTutorial ? ' Кира проведёт обучение по первой смене.' : '') + '</p>',
+    true
+  );
+}
+
+function chooseDifficulty(id){
+  if(!DIFFICULTY[id]) return;
+  settings.difficulty = id;
+  saveSettings();
+  const opId = pendingDifficultyOp;
+  const tut = pendingDifficultyTutorial;
+  pendingDifficulty = false;
+  pendingDifficultyOp = null;
+  pendingDifficultyTutorial = false;
+  closeModal();
+  startShift(opId, tut);
+}
+
+function startShift(opId, withTutorial){
+  resetGame(opId || state.operation);
+  if(withTutorial) setTimeout(() => { if(!Tutorial.active) Tutorial.start(); }, 280);
 }
 
 function resumeModal(){
@@ -5320,6 +6650,7 @@ function confirmNewGame(){
 
 function resetGame(opId){
   if(state.phase === "resolve"){ toast("Дождитесь окончания атаки.", "bad"); return; }
+  closePage();
   clearSave();
   const target = opId || state.operation;
   if(opId || target === "storm" || target === "endless"){
@@ -5327,10 +6658,6 @@ function resetGame(opId){
     applyOperation(target, seed);
   }
   const op = currentOp();
-  if(!op.holding && !op.daily && !op.puzzle){
-    settings.lastOp = op.id;
-    saveSettings();
-  }
   state.wave = 0;
   state.budget = diff().start + op.startBonus;
   state.cia = { c:100, i:100, a:100 };
@@ -5372,8 +6699,11 @@ function resetGame(opId){
   state.evtSeen = [];
   state.currentEvent = null;
   state.puzzleId = null;
+  state.selected = true;
+  state.audit = true;
+  state.encrypted = [];
+  state.trail = [];
   const ab = document.getElementById("auditBtn");
-  if(ab) ab.classList.remove("on");
   const mw = document.querySelector(".mapwrap");
   if(mw) mw.classList.remove("boss-air");
   hideAtkHud();
@@ -5621,7 +6951,7 @@ function closeIntro(){
 
 function startOnboarding(){
   intro.mode = "onboarding";
-  intro.step = "boot";
+  intro.step = "name";
   intro.log = [];
   intro.name = "";
   intro.passHash = "";
@@ -5629,17 +6959,12 @@ function startOnboarding(){
   intro.novice = null;
   intro.attempts = 0;
   intro.busy = false;
-  intro.nameCheckpoint = 0;
   setSession(false);
   closeModal();
   document.body.classList.add("intro-open");
-  introAppend("sys", "ИНИЦИАЛИЗАЦИЯ ТЕРМИНАЛА…");
-  introAppend("sys", "СОЕДИНЕНИЕ С SOC «СТАБИЛЬНОСТЬ-С» УСТАНОВЛЕНО");
-  introAppend("sys", "КАНАЛ ЗАШИФРОВАН · УЗЕЛ 7-Б · НОЧНАЯ СМЕНА");
-  introAppend("kira", "Терминал поднят. SOC «Стабильность-С», ночная смена. Я Кира, веду этот контур.");
-  introAppend("kira", "Если ты новый стажёр — слушай внимательно. Периметр один, ошибки фиксируются, второй смены может не быть.");
-  renderIntro('<div class="intro-actions"><button class="btn primary" data-i="to-name">Ответить</button>' +
-    '<button class="btn ghost" data-i="guest">Войти как гость</button></div>');
+  introAppend("sys", "SOC «СТАБИЛЬНОСТЬ-С» · НОЧНАЯ СМЕНА");
+  introAppend("kira", "Я Кира, веду этот контур. Как тебя записать в журнал?");
+  renderIntro(nameForm());
 }
 
 function introToName(){
@@ -5653,8 +6978,9 @@ function nameForm(){
     '<div class="field"><label for="introName">ТВОЁ ИМЯ ИЛИ ПОЗЫВНОЙ</label>' +
     '<input id="introName" name="name" maxlength="18" placeholder="например, Алекс" autocomplete="off" spellcheck="false"></div>' +
     '<div class="term-error" id="introErr"></div>' +
-    '<div class="intro-actions"><button class="btn primary" type="submit">Представиться</button></div>' +
-    '<div class="intro-skip">Имя и пароль сохраняются только в этом браузере.</div>' +
+    '<div class="intro-actions"><button class="btn primary" type="submit">Начать смену</button>' +
+      '<button class="btn ghost" type="button" data-i="skip-name">Без имени</button></div>' +
+    '<div class="intro-skip">Только имя — без регистрации и пароля. Данные остаются в этом браузере.</div>' +
   '</form>';
 }
 function validName(v){
@@ -5669,14 +6995,37 @@ function submitName(){
     if(input) input.focus();
     return;
   }
-  intro.name = name;
-  introAppend("you", esc(name));
-  if(name.toLowerCase() === "кира" || name.toLowerCase() === "kira"){
-    introAppend("kira", "Совпадение с моим позывным. В журнале будет путаница — я предупредила.");
-  }
-  introAppend("kira", "Записала, <b>" + esc(name) + "</b>. Теперь пароль к терминалу.");
-  intro.nameCheckpoint = intro.log.length;
-  introToPassword();
+  finishOnboarding(name);
+}
+
+function finishOnboarding(name){
+  const p = { name: name || "Стажёр", createdAt: Date.now(), novice: true, tutorialDone: false, guideSeen: false };
+  saveProfile(p);
+  setSession(true);
+  setGuest(false);
+  closeIntro();
+  closeModal();
+  renderAll();
+  afterLogin(p);
+}
+
+function renameModal(){
+  const p = loadProfile();
+  openModal(
+    '<div class="kicker">ПРОФИЛЬ</div>' +
+    '<h2>Как тебя звать?</h2>' +
+    '<form id="renameForm" autocomplete="off">' +
+      '<div class="field"><label for="renameInput">ИМЯ ИЛИ ПОЗЫВНОЙ</label>' +
+      '<input id="renameInput" maxlength="18" value="' + esc(p ? p.name : "") + '" autocomplete="off"></div>' +
+      '<div class="term-error" id="renameErr"></div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn ghost" type="button" data-act="close">Отмена</button>' +
+        '<button class="btn primary" type="submit">Сохранить</button>' +
+      '</div>' +
+    '</form>',
+    true
+  );
+  setTimeout(() => { const i = document.getElementById("renameInput"); if(i){ i.focus(); i.select(); } }, 60);
 }
 
 function introToPassword(){
@@ -5808,9 +7157,8 @@ function completeOnboarding(){
   setSession(true);
   closeIntro();
   if(profile.novice){
-    resetGame("campaign");
     renderAll();
-    setTimeout(() => startTutorial(), 280);
+    setTimeout(() => difficultyModal("campaign", { tutorial:true }), 280);
     return;
   }
   if(keepSave){
@@ -5885,12 +7233,23 @@ async function submitLogin(){
 }
 function afterLogin(profile){
   renderAll();
-  if(profile.novice && !profile.tutorialDone){
-    offerTutorialResume(profile);
-    return;
-  }
-  if(hasSave()) resumeModal();
-  else modeModal();
+  openPage("start");
+}
+function firstRunGuide(profile){
+  openModal(
+    '<div class="kicker">ПЕРВАЯ СМЕНА</div>' +
+    '<h2>' + esc(profile.name) + ', три шага</h2>' +
+    '<div class="steps">' +
+      '<div class="step"><div class="step-n">1</div><div class="step-t"><b>Выбери узел.</b> Начни с «Периметра» — он подсвечен. Слева видно, кто идёт в этой волне.</div></div>' +
+      '<div class="step"><div class="step-n">2</div><div class="step-t"><b>Поставь средство.</b> Выбери средство в арсенале — в инспекторе появится кнопка установки.</div></div>' +
+      '<div class="step"><div class="step-n">3</div><div class="step-t"><b>Жми «Начать волну».</b> Аудит уже включён и подсвечивает узлы без защиты. Застрял — кнопка «КИРА» (наставник) или «СОВЕТ».</div></div>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="tutorial">Обучение</button>' +
+      '<button class="btn primary" data-act="first-start">Понятно, в бой</button>' +
+    '</div>',
+    true
+  );
 }
 function offerTutorialResume(profile){
   openModal(
@@ -5997,7 +7356,7 @@ function guestProfileModal(){
 function profileModal(){
   if(guestActive()){ guestProfileModal(); return; }
   const p = loadProfile();
-  if(!p){ toast("Профиль недоступен: хранилище браузера закрыто.", "bad"); return; }
+  if(!p){ startOnboarding(); return; }
   const joined = p.createdAt ? new Date(p.createdAt).toLocaleDateString("ru-RU", { day:"2-digit", month:"long", year:"numeric" }) : "—";
   const got = Object.keys(ACHIEVEMENTS).filter(id => stats.achievements[id]).length;
   const rank = rankFor(stats);
@@ -6011,20 +7370,23 @@ function profileModal(){
     '</div>' +
     '<div class="res-row"><span>Позывной</span><span>' + esc(p.name) + '</span></div>' +
     '<div class="res-row"><span>Ранг</span><span>' + esc(rank) + '</span></div>' +
-    (p.passHash
-      ? '<div class="res-row"><span>Пароль терминала</span><span class="ok">хранится хэш</span></div>'
-      : '<div class="res-row"><span>Вход</span><span class="ok">без авторизации</span></div>') +
     '<div class="res-row"><span>Текущий режим</span><span>' + esc(currentOp().name) + '</span></div>' +
     '<div class="res-row"><span>Побед</span><span>' + (stats.wins || 0) + '</span></div>' +
     '<div class="res-row"><span>Лучший счёт</span><span>' + (stats.bestScore || 0) + '</span></div>' +
     '<div class="res-row"><span>Рекорд волн</span><span>' + (stats.bestWave || 0) + '</span></div>' +
     '<div class="res-row"><span>Подсказки Киры</span><span>' + (stats.hints || 0) + ' всего · ' + (state.hintsUsed || 0) + ' за смену</span></div>' +
     '<div class="res-row"><span>Достижения</span><span>' + got + ' / ' + Object.keys(ACHIEVEMENTS).length + '</span></div>' +
+    '<div class="ach-line" style="margin-top:6px">' + Object.keys(ACHIEVEMENTS).map(id => {
+      const has = !!stats.achievements[id];
+      return '<span class="ach ' + (has ? "got" : "locked") + '" title="' + esc(ACHIEVEMENTS[id].desc) + '">' +
+        (has ? "✓ " : "") + esc(ACHIEVEMENTS[id].name) + '</span>';
+    }).join("") + '</div>' +
     '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>KIRA // ANON</b>' +
       '<p>' + esc(kiraStoryLine()) + '</p></div></div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="kira">Связь с Кирой</button>' +
       '<button class="btn ghost" data-act="tutorial">Обучение</button>' +
+      '<button class="btn ghost" data-act="rename">Сменить имя</button>' +
       '<button class="btn danger" data-act="profile-reset">Сбросить профиль</button>' +
       '<button class="btn primary" data-act="close">Закрыть</button>' +
     '</div>', true
@@ -6080,6 +7442,155 @@ function attackFocusView(a, prefer){
 }
 function attackViews(a){
   return VIEWS.filter(v => attackVisibleInView(a, v.id)).map(v => v.id);
+}
+/* Контур входа: где начинается маршрут и есть ребро к следующему узлу.
+   Предпочитаем основной контур первого узла, если он видит и следующий. */
+function entryViewFor(path){
+  const first = path && path[0], next = path && path[1];
+  if(!first) return state.view;
+  const views = (NODES[first] && NODES[first].views) || [];
+  const primary = PRIMARY_VIEW[first];
+  if(next){
+    if(primary && views.includes(primary) && nodeInView(next, primary)) return primary;
+    const shared = views.find(v => nodeInView(next, v));
+    if(shared) return shared;
+  }
+  return (primary && views.includes(primary)) ? primary : (views[0] || state.view);
+}
+/* Следующий контур: по общей связи с предыдущим узлом, иначе первый доступный. */
+function nextViewFor(prevId, id){
+  const views = (NODES[id] && NODES[id].views) || [];
+  const shared = prevId ? views.find(v => nodeInView(prevId, v)) : null;
+  return shared || views[0] || state.view;
+}
+/* Контуры атаки по порядку: каждый узел показываем в его основном контуре.
+   Так атака не застревает в «Сети», а проходит Сеть → Офис → Данные и т.д. */
+function attackViewPlan(path){
+  if(!path || !path.length) return [];
+  const plan = [];
+  let cur = entryViewFor(path);
+  plan[0] = cur;
+  for(let i = 1; i < path.length; i++){
+    const b = path[i];
+    const want = PRIMARY_VIEW[b];
+    if(want && want !== cur && nodeInView(b, want)) cur = want;
+    plan[i] = cur;
+  }
+  return plan;
+}
+function showContourWipe(from, to){
+  const el = document.getElementById("contourWipe");
+  if(!el) return;
+  if(!settings.effects || settings.reduceMotion){ el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<div class="cw-box">' + esc(VIEW_LABELS[from] || from) + ' → ' + esc(VIEW_LABELS[to] || to) + '</div>';
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.classList.add("show");
+  setTimeout(() => { el.classList.remove("show"); el.hidden = true; }, 820);
+}
+function renderBattleStrip(){
+  const routeEl = document.getElementById("routeStrip");
+  const qEl = document.getElementById("attackQueue");
+  if(!routeEl || !qEl) return;
+  const wrap = document.getElementById("battleStrip");
+  const wave = WAVES[state.wave];
+  const showOrder = !!settings.order;
+  const resolving = state.phase === "resolve";
+  const planning = state.phase === "build" && !!wave && showOrder;
+  if(wrap) wrap.hidden = !(resolving || planning);
+  if(!(resolving || planning)){
+    routeEl.innerHTML = "";
+    qEl.innerHTML = "";
+    return;
+  }
+  const total = resolving ? (state.attackTotal || wave.atk.length) : wave.atk.length;
+  const idx = resolving ? (state.attackIdx || 1) : 0;
+
+  const chips = wave.atk.map((t, i) => {
+    const a = ATTACKS[t];
+    let cls = " plan", mark = (i + 1) + ". ";
+    if(resolving){
+      if(i + 1 < idx){ cls = " done"; mark = "✓ "; }
+      else if(i + 1 === idx){ cls = " now"; mark = "▶ "; }
+      else { cls = " next"; mark = (i + 1) + ". "; }
+    }
+    const hidden = t === "apt" && !aptDetected();
+    const planViews = hidden ? [] : [...new Set(attackViewPlan(a.path))];
+    const entry = hidden ? "" : entryViewFor(a.path);
+    const tip = a.name + (hidden ? " · маршрут скрыт" : " · контуры: " + planViews.map(v => VIEW_LABELS[v]).join(" → "));
+    return '<span class="aq-chip' + cls + '"' + (entry ? ' data-view="' + entry + '"' : '') +
+      ' title="' + esc(tip) + '">' + mark + esc(a.code) + '</span>';
+  }).join('<span class="aq-sep">→</span>');
+
+  qEl.innerHTML = showOrder
+    ? '<span class="aq-lbl">' + (resolving ? "ИДЁТ" : "ПЛАН") + '</span>' + chips +
+      '<span class="aq-hint">' + (total > 1 ? "по очереди" : "одна атака") + '</span>'
+    : "";
+
+  if(resolving && ATKH){
+    const a = ATKH.atk;
+    const path = a.path;
+    const curId = ATKH.node || path[0];
+    let curIdx = path.indexOf(curId);
+    if(curIdx < 0) curIdx = 0;
+    routeEl.innerHTML = path.map((id, i) => {
+      const v = (ATKH.tour && ATKH.tour[i]) || (NODES[id].views || [])[0];
+      const cls = i === curIdx ? " now" : i < curIdx ? " done" : (i === path.length - 1 ? " target" : "");
+      return (i ? '<span class="route-sep">→</span>' : "") +
+        '<span class="route-node' + cls + '">' + esc(NODES[id].name) +
+          '<span class="route-contour">' + esc(VIEW_LABELS[v] || "") + '</span></span>';
+    }).join("") +
+      '<span class="route-target">цель: ' + esc(NODES[path[path.length - 1]].name) + '</span>';
+  } else {
+    if(planning){
+      const groups = [];
+      wave.atk.forEach((t, ai) => {
+        if(t === "apt" && !aptDetected()) return;
+        const tour = [];
+        attackViewPlan(ATTACKS[t].path).forEach(v => {
+          if(tour[tour.length - 1] !== v) tour.push(v);
+        });
+        if(tour.length){
+          const line = tour.map(v => esc(VIEW_LABELS[v])).join(" → ");
+          groups.push(total > 1 ? (ai + 1) + ") " + line : line);
+        }
+      });
+      routeEl.innerHTML = '<span class="route-plan">Волна ' + (state.wave + 1) + ' · ' + total +
+        ' ' + (total === 1 ? "атака" : "атаки") + ' по очереди' +
+        (groups.length ? ' · контуры: ' + groups.join(" · ") : '') + '</span>';
+    } else {
+      routeEl.innerHTML = "";
+    }
+  }
+
+  const mini = document.getElementById("contourMini");
+  if(mini && !showOrder){
+    mini.innerHTML = "";
+  } else if(mini){
+    const attacked = new Set(), past = new Set(), future = new Set();
+    wave.atk.forEach((t, i) => {
+      if(t === "apt" && !aptDetected()) return;
+      const vs = new Set(attackViewPlan(ATTACKS[t].path));
+      vs.forEach(v => attacked.add(v));
+      if(resolving){
+        if(i + 1 < idx) vs.forEach(v => past.add(v));
+        else if(i + 1 > idx) vs.forEach(v => future.add(v));
+      }
+    });
+    mini.innerHTML = VIEWS.map((v, i) => {
+      let cls = state.view === v.id ? " on" : "";
+      if(resolving && i + 1 === idx) cls += " hit";
+      if(future.has(v.id)) cls += " next";
+      if(past.has(v.id)) cls += " done";
+      if(!resolving && attacked.has(v.id)) cls += " plan";
+      const label = state.view === v.id ? "сейчас" :
+        (resolving && future.has(v.id)) ? "далее" :
+        (resolving && past.has(v.id)) ? "завершено" :
+        attacked.has(v.id) ? "в плане" : "чисто";
+      return '<span class="cm-dot' + cls + '" title="' + esc(v.label + " · " + label) + '">' + (i + 1) + '</span>';
+    }).join("");
+  }
 }
 function viewAttackCount(view){
   if(state.wave >= WAVES.length) return 0;
@@ -6268,47 +7779,37 @@ function kiraIssueTask(){
   return task;
 }
 
-function kiraAskHint(){
-  if(state.phase === "resolve"){ toast("Идёт атака. Совет — после волны.", "bad"); return; }
+function kiraQuickHint(){
+  if(state.phase === "resolve"){ toast("Идёт атака. Совет дам после волны.", "bad"); return; }
   if(state.activeHint && state.activeHint.wave !== state.wave) state.activeHint = null;
-  if(!state.activeHint){
-    const t = kiraIssueTask();
-    if(!t){ toast("На эту волну советов больше нет. Начни следующую.", "bad"); return; }
-    toast("Совет #" + (state.hintsUsed || 0) + " выдан. " + kiraSnark(state.hintsUsed), "ok");
-    speak("Совет номер " + (state.hintsUsed || 0) + " выдан.");
+  if(!settings.hints){ settings.hints = true; saveSettings(); }
+
+  if(state.activeHint){
+    renderAll();
+    const box = document.getElementById("kiraTask");
+    if(box) box.scrollIntoView({ block:"center", behavior:"smooth" });
+    toast("Совет #" + (state.hintsUsed || 0) + " уже активен. Выполни его — счётчик не тратится.");
+    return;
+  }
+
+  const t = kiraIssueTask();
+  if(!t){
+    renderAll();
+    toast("На эту волну советов больше нет. Начни следующую.", "bad");
+    return;
   }
   renderAll();
-  kiraModal();
-}
-
-function kiraAnalysisHtml(){
-  if(state.wave >= WAVES.length){
-    return '<div class="soc-sec"><h3>РАЗБОР · БЕСПЛАТНО</h3><p>Все волны операции позади.</p></div>';
-  }
-  const wave = WAVES[state.wave];
-  const rows = wave.atk.map(type => {
-    const a = ATTACKS[type];
-    const hp = Math.max(1, Math.round(a.hp * wave.hp) + (state.hpModNext || 0));
-    const def = a.path.reduce((s, id) => s + nodeDamage(id, type), 0);
-    const color = def >= hp ? "#3ddc84" : def > 0 ? "#f2b544" : "#ff7a6a";
-    const verdict = def >= hp ? "остановит" : def > 0 ? "не хватит " + (hp - def) : "нет защиты";
-    const best = countersFor(type).slice(0, 2).map(([id]) => TOOLS[id].code).join(" / ") || "—";
-    return '<div class="soc-row"><span>' + esc(a.code + " · " + a.name) +
-      '<br><span style="font-size:9px;color:#6f9f86">меры: ' + esc(best) + '</span></span>' +
-      '<span style="color:' + color + '">' + verdict + ' · ' + def + '/' + hp + '</span></div>';
-  }).join("");
-  const min = Math.min(state.cia.c, state.cia.i, state.cia.a);
-  const note = min < 50
-    ? "Худшая шкала " + min + "/100: ещё один прорыв может закончить смену."
-    : "Это разбор, а не приказ: задачу-действие можно запросить ниже.";
-  return '<div class="soc-sec"><h3>РАЗБОР · ВОЛНА ' + (state.wave + 1) + ' · БЕСПЛАТНО</h3>' + rows +
-    '<p>' + esc(note) + '</p></div>';
+  const box = document.getElementById("kiraTask");
+  if(box) box.scrollIntoView({ block:"center", behavior:"smooth" });
+  toast("Совет #" + (state.hintsUsed || 0) + " выдан. " + kiraSnark(state.hintsUsed), "ok");
+  speak("Совет номер " + (state.hintsUsed || 0) + " выдан.");
 }
 
 function kiraModal(){
-  if(state.phase === "resolve"){ toast("Идёт атака. Разбор и совет — после волны.", "bad"); return; }
+  if(state.phase === "resolve"){ toast("Идёт атака. Совет дам после волны.", "bad"); return; }
   state.hintsDone = Array.isArray(state.hintsDone) ? state.hintsDone : [];
   if(state.activeHint && state.activeHint.wave !== state.wave) state.activeHint = null;
+  const issued = false;
 
   const t = state.activeHint;
   const used = state.hintsUsed || 0;
@@ -6317,48 +7818,48 @@ function kiraModal(){
   const total = currentOp().endless ? "∞" : WAVES.length;
   const p = loadProfile();
   const caller = guestActive() ? "Гость" : (p && p.name ? p.name : "стажёр");
+  const snark = kiraSnark(Math.max(1, used));
 
-  const banner = !settings.hints
-    ? '<div class="hint-used out"><b>СОВЕТЫ СКРЫТЫ · ВСЕГО: ' + used + '</b><span>Включи советы кнопкой ниже — и сможешь запросить задачу.</span></div>'
-    : t
-      ? '<div class="hint-used"><b>АКТИВНЫЙ СОВЕТ #' + used + ' · ВСЕГО: ' + used + '</b><span>Один совет — одно действие. Выполни его — карточка исчезнет сама.</span></div>'
-      : left === 0
-        ? '<div class="hint-used out"><b>СВОБОДНЫХ ЗАДАЧ НЕТ · ВСЕГО: ' + used + '</b><span>Разбор ниже бесплатный; новая задача появится на следующей волне.</span></div>'
-        : '<div class="hint-used out"><b>СОВЕТ НЕ ЗАПРОШЕН · ВСЕГО: ' + used + '</b><span>Разбор ниже бесплатный. Задачу-действие можно запросить кнопкой «Спросить совет».</span></div>';
+  const banner = issued
+    ? '<div class="hint-used"><b>ПОДСКАЗКА #' + used + ' ВЫДАНА · ВСЕГО: ' + used + '</b><span>' + esc(snark) + '</span></div>'
+    : !settings.hints
+      ? '<div class="hint-used out"><b>СОВЕТЫ СКРЫТЫ · ВСЕГО: ' + used + '</b><span>Включи советы кнопкой ниже — и получишь следующую задачу.</span></div>'
+      : t
+        ? '<div class="hint-used"><b>АКТИВНЫЙ СОВЕТ #' + used + ' · ВСЕГО: ' + used + '</b><span>Один совет — одно действие. Выполни его — карточка исчезнет сама.</span></div>'
+        : '<div class="hint-used out"><b>КИРА · НАСТАВНИК</b><span>Объясню волну, дам одну задачу и разбор. Нажми «Дай совет» — или быструю кнопку «СОВЕТ» в шапке.</span></div>';
 
   const taskBlock = t
     ? '<div class="kira-task-inline">' + kiraTaskHtml(t) + '</div>'
-    : '';
-
-  const askBtn = (!t && settings.hints)
-    ? '<button class="btn primary" data-act="kira-hint" title="Выдать одну задачу-действие. Считается как подсказка и влияет на звёзды волны.">Спросить совет #' + (used + 1) + '</button>'
-    : '';
+    : '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>СТАТУС</b><p>' +
+        (!settings.hints
+          ? 'Советы скрыты. Включи их, чтобы Кира выдала задачу по текущей волне.'
+          : 'Свободных задач на текущую волну нет. Начни следующую волну — появятся новые.') +
+        '</p></div></div>';
 
   openModal(
-    '<div class="kicker">ЗАЩИЩЁННЫЙ КАНАЛ · KIRA // ANON</div>' +
+    '<div class="kicker">КИРА · НАСТАВНИК · KIRA // ANON</div>' +
     '<h2>Кира на связи</h2>' +
+    '<p class="none">Я не просто подсказка: объясню волну, дам одну задачу и разберу результат. Быстрый путь — кнопка «СОВЕТ» в шапке.</p>' +
     '<div class="kira-console">' +
       '<div class="kc-head"><span>KIRA@SOC:~$</span><span>TRACE: OFF</span></div>' +
       '<div class="kc-line"><b>status:</b> online · night shift · channel encrypted</div>' +
       '<div class="kc-line"><b>operator:</b> ' + esc(caller) + '</div>' +
       '<div class="kc-line"><b>hints_used:</b> ' + used + ' (this shift)</div>' +
-      '<div class="kc-line"><b>tasks_ready:</b> ' + left + ' (this context)</div>' +
+      '<div class="kc-line"><b>hints_left:</b> ' + left + ' (this context)</div>' +
       '<div class="kc-line kc-prompt">&gt;_ жду запрос…<span class="kira-cursor">▌</span></div>' +
     '</div>' +
     banner +
     taskBlock +
-    kiraAnalysisHtml() +
     '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>ЛИРИКА</b><p>' + esc(kiraStoryLine()) + '</p></div></div>' +
     '<p class="none">Волна ' + wave + ' / ' + total + ' · бюджет ' + state.budget + ' ₽ · К/Ц/Д ' +
       state.cia.c + '/' + state.cia.i + '/' + state.cia.a +
       '. <b>Использовано советов: ' + used + '</b>' + (t ? " · активный совет #" + used : "") + '.</p>' +
     '<div class="modal-actions">' +
       (t && t.kind === "install" ? '<button class="btn ghost" data-hint-focus="' + t.node + '">Перейти к узлу</button>' : '') +
-      (t ? '<button class="btn ghost" data-act="hint-skip">Сменить совет</button>' : '') +
-      askBtn +
+      (t ? '<button class="btn ghost" data-act="hint-skip">Сменить совет</button>' : '<button class="btn primary" data-act="kira-advice">✦ Дай совет</button>') +
       '<button class="btn ghost" data-act="hints">' + (settings.hints ? "Скрыть советы" : "Показать советы") + '</button>' +
       '<button class="btn ghost" data-act="profile">Личное дело</button>' +
-      '<button class="btn' + (askBtn ? " ghost" : " primary") + '" data-act="close">Закрыть</button>' +
+      '<button class="btn ' + (t ? "primary" : "ghost") + '" data-act="close">Закрыть</button>' +
     '</div>', true
   );
   renderHud();
@@ -6418,83 +7919,15 @@ function kiraVictoryNote(){
     '<p>Периметр выстоял. В журнале смены теперь твоё имя. Я горжусь, стажёр. Следующая смена — по желанию.</p></div></div>';
 }
 
-/* Авторизация убрана: при запуске сразу открывается смена. */
-function ensureLocalProfile(){
-  const p = loadProfile();
-  if(p) return p;
-  const np = { name:"Стажёр", novice:false, tutorialDone:true, createdAt:Date.now(), noAuth:true };
-  saveProfile(np);
-  return np;
-}
-
-function difficultyCard(id, accent, tag){
-  const d = DIFFICULTY[id];
-  const cur = settings.difficulty === id;
-  return '<button class="op' + (cur ? " current" : "") + '" data-diff="' + id + '" style="--oc:' + accent + '">' +
-    '<div class="op-top"><span class="op-name">' + esc(d.name) + '</span>' +
-      '<span class="op-waves">' + d.start + ' ₽</span></div>' +
-    '<div class="op-tag">' + esc(tag) + '</div>' +
-    '<div class="op-desc">' + esc(d.desc) + '</div>' +
-    '<div class="op-bonus">урон ×' + d.dmg.toFixed(2) + ' · ремонт ' + d.repairCost + ' ₽ · за волну ' + d.reward + ' ₽</div>' +
-    '<div class="op-meta">' + (cur ? "выбрана сейчас · начать →" : "выбрать и начать →") + '</div>' +
-  '</button>';
-}
-
-function difficultyModal(opId){
-  pendingDifficulty = true;
-  pendingDifficultyOp = opId || null;
-  openModal(
-    '<div class="kicker">НОВАЯ СМЕНА · SOC «СТАБИЛЬНОСТЬ-С»</div>' +
-    '<h2>С какой сложностью работаем?</h2>' +
-    '<p>Сложность задаёт стартовый бюджет, урон атак и стоимость ремонта. Позже её можно сменить в настройках, но бюджет уже начатой смены не пересчитывается.</p>' +
-    '<div class="ops">' +
-      difficultyCard("easy", "#3ddc84", "Разминка") +
-      difficultyCard("normal", "#5aa9ff", "Сбалансированно") +
-      difficultyCard("hard", "#ff7a5a", "Испытание") +
-    '</div>' +
-    '<p class="none">Щёлкните карточку — смена начнётся сразу. Обучение Киры включится, если оно не отключено в настройках.</p>',
-    true
-  );
-}
-
-function chooseDifficulty(id){
-  if(!DIFFICULTY[id]) return;
-  settings.difficulty = id;
-  saveSettings();
-  const opId = pendingDifficultyOp;
-  pendingDifficulty = false;
-  pendingDifficultyOp = null;
-  closeModal();
-  startShift(opId);
-}
-
-function startShift(opId){
-  const last = opId || settings.lastOp;
-  const op = OPERATIONS[last] && !OPERATIONS[last].holding && !OPERATIONS[last].daily && !OPERATIONS[last].puzzle
-    ? last : "campaign";
-  resetGame(op);
-  maybeStartTutorial();
-}
-
 function bootGame(){
-  closeIntro();
   setGuest(false);
-  setSession(true);
-  ensureLocalProfile();
-  renderAll();
-  if(hasSave() && loadGame()){
-    renderAll();
-    toast("Смена продолжена: волна " + (state.wave + 1) + ".", "ok");
+  const p = loadProfile();
+  if(p && p.name){
+    setSession(true);
+    afterLogin(p);
     return;
   }
-  difficultyModal();
-}
-
-/* Обучение по умолчанию играет на старте новой смены; выключается в настройках. */
-function maybeStartTutorial(){
-  const op = currentOp();
-  if(!settings.tutorial || Tutorial.active || op.daily || op.puzzle || op.holding) return;
-  Tutorial.start();
+  startOnboarding();
 }
 
 /* ---------- Интерактивное обучение ---------- */
@@ -6517,9 +7950,12 @@ const Tutorial = {
       { title:"Межсетевой экран", text:"В инспекторе появилась быстрая кнопка. Поставь <b>«Межсетевой экран»</b> — он встретит эксплойт первым.", target:'[data-quick="fw"]', fallback:'[data-tool="fw"]', waitFor:"install:perim:fw" },
       { title:"Первая волна", text:"Жми <b>«Начать волну»</b>. Я посмотрю, как ты держишь удар.", target:"#startBtn", waitFor:"wave-start" },
       { title:"Разбор", text:"Каждая волна заканчивается разбором. Читай урок: он про то, где именно атака прошла.", target:null, next:true },
+      { title:"Академия", text:"В меню — <b>Академия</b>: правила, все атаки и средства, SOC. Загляни, если что-то забыл.", target:'[data-act="menu"]', next:true },
       { title:"Ресурсы", text:"Бюджет, К/Ц/Д и ремонт — твои ресурсы. Чистая волна даёт бонус, ремонт стоит денег.", target:".hud-mid", next:true },
-      { title:"Готов", text:"Всё. Дальше — настоящая смена. Если что, жми <b>«КИРА»</b> в шапке: там разбор волны и кнопка «Спросить совет». Я на связи.", target:null, next:true, finish:true },
+      { title:"Готов", text:"Всё. Дальше — настоящая смена. Если что, жми <b>«КИРА»</b> — я наставник: объясню и дам задачу. Кнопка <b>«СОВЕТ»</b> — быстрый совет. Я на связи.", target:null, next:true, finish:true },
     ];
+    settings.hints = true;
+    saveSettings();
     renderAll();
     if(this.timer) clearInterval(this.timer);
     this.timer = setInterval(() => { if(this.active && !this.suspended) this.position(); }, 400);
@@ -6681,6 +8117,8 @@ introRootEl.addEventListener("click", (e) => {
   const act = el.dataset.i;
   if(act === "to-name"){
     introToName();
+  }else if(act === "skip-name"){
+    finishOnboarding("Стажёр");
   }else if(act === "back-name"){
     intro.log = intro.log.slice(0, intro.nameCheckpoint || 0);
     intro.step = "name";
@@ -6730,6 +8168,25 @@ introRootEl.addEventListener("submit", (e) => {
   else if(e.target.id === "passForm") submitPassword();
   else if(e.target.id === "loginForm") submitLogin();
 });
+
+document.addEventListener("submit", (e) => {
+  if(!e.target || e.target.id !== "renameForm") return;
+  e.preventDefault();
+  const input = document.getElementById("renameInput");
+  const err = document.getElementById("renameErr");
+  const name = (input ? input.value : "").trim().replace(/\s+/g, " ");
+  if(!validName(name)){
+    if(err) err.textContent = "2–18 символов: буквы, цифры, пробел, _ или -.";
+    if(input) input.focus();
+    return;
+  }
+  const p = loadProfile();
+  if(p){ p.name = name; saveProfile(p); }
+  closeModal();
+  renderAll();
+  if(PAGE.id) renderPage();
+  toast("Имя сохранено: " + name, "ok");
+});
 introRootEl.addEventListener("input", (e) => {
   if(e.target && e.target.id === "introPass") updatePwMeter();
 });
@@ -6756,18 +8213,40 @@ document.addEventListener("click", (e) => {
   const opEl = e.target.closest("[data-op]");
   if(opEl){ selectOperation(opEl.dataset.op); return; }
 
+  const pageOp = e.target.closest("[data-page-op]");
+  if(pageOp){
+    if(pageOp.dataset.pageOp === state.operation && state.selected){
+      closePage();
+      toast("Продолжаем: " + currentOp().name, "ok");
+      return;
+    }
+    selectOperation(pageOp.dataset.pageOp);
+    return;
+  }
+
+  const pTab = e.target.closest("[data-ptab]");
+  if(pTab){ pageTab(pTab.dataset.ptab); return; }
+
+  const scrollEl = e.target.closest("[data-scroll]");
+  if(scrollEl){
+    const el = document.getElementById(scrollEl.dataset.scroll);
+    if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+    document.querySelectorAll(".acad-nav-btn").forEach(b =>
+      b.classList.toggle("on", b.dataset.scroll === scrollEl.dataset.scroll));
+    return;
+  }
+
   const tg = e.target.closest("[data-toggle]");
   if(tg){
     const k = tg.dataset.toggle;
     settings[k] = !settings[k];
     saveSettings();
-    if(k === "tutorial" && !settings.tutorial && Tutorial.active) Tutorial.end(true);
     applyBodySettings();
     if(k === "autosave" && settings.autosave) saveGame();
     if(k === "music" || k === "sound") Music.setPhase(state.phase === "resolve" ? "resolve" : "build");
     if(k === "voice" && !settings.voice && "speechSynthesis" in window) speechSynthesis.cancel();
     renderAll();
-    settingsModal();
+    if(PAGE.id) renderPage(); else settingsModal();
     if(k === "sound" && settings.sound) SFX.select();
     return;
   }
@@ -6780,7 +8259,7 @@ document.addEventListener("click", (e) => {
     settings[k] = v;
     saveSettings();
     renderAll();
-    settingsModal();
+    if(PAGE.id) renderPage(); else settingsModal();
     return;
   }
 
@@ -6830,6 +8309,9 @@ document.addEventListener("click", (e) => {
   const toolEl = e.target.closest("[data-tool]");
   if(toolEl){ openTool(toolEl.dataset.tool); return; }
 
+  const reactionEl = e.target.closest("[data-reaction]");
+  if(reactionEl){ chooseReaction(reactionEl.dataset.reaction); return; }
+
   const cardEl = e.target.closest("[data-card]");
   if(cardEl){ playCard(cardEl.dataset.card); return; }
 
@@ -6860,11 +8342,35 @@ document.addEventListener("click", (e) => {
   else if(act === "zoom-in") mapZoom(1.25);
   else if(act === "zoom-out") mapZoom(0.8);
   else if(act === "zoom-reset") mapReset();
+  else if(act === "order") toggleOrder();
+  else if(act === "menu") menuModal();
+  else if(act === "academy"){ closeModal(); openPage("academy"); }
+  else if(act === "smeny"){ closeModal(); openPage("start"); }
+  else if(act === "codex"){ openAcademyAt("acad-atk"); }
+  else if(act === "soc"){ openAcademyAt("acad-soc"); }
+  else if(act === "tools"){ openAcademyAt("acad-tools"); }
+  else if(act === "page-back") closePage();
+  else if(act === "page-tutorial"){ closePage(); startTutorial(); }
+  else if(act === "page-first"){ closePage(); difficultyModal("campaign"); }
+  else if(act === "page-continue"){
+    closePage();
+    if(loadGame()){ renderAll(); toast("Смена продолжена."); }
+    else openPage("start");
+  }
+  else if(act === "modes") modesModal();
+  else if(act === "resume-game"){
+    if(loadGame()){ closeModal(); renderAll(); toast("Смена продолжена."); }
+    else { closeModal(); resetGame("campaign"); }
+  }
+  else if(act === "toggle-log") toggleLog();
+  else if(act === "first-start"){ closeModal(); difficultyModal("campaign"); }
+  else if(act === "rename") renameModal();
   else if(act === "share-card") shareCard();
   else if(act === "copy-seed") copySeed();
   else if(act === "buy-intel") buyIntel();
-  else if(act === "hq") hqModal();
-  else if(act === "daily") startDaily();
+  else if(act === "hq"){ closeModal(); openPage("hq"); }
+  else if(act === "daily"){ requestDaily(); }
+  else if(act === "daily-confirm"){ closeModal(); startDaily(); }
   else if(act === "puzzles") puzzlesModal();
   else if(act === "attacker") attackerModal();
   else if(act === "red-new"){ RED = null; attackerModal(); }
@@ -6872,29 +8378,28 @@ document.addEventListener("click", (e) => {
   else if(act === "help") helpModal(false);
   else if(act === "help-start") helpModal(true);
   else if(act === "modes") modeModal();
-  else if(act === "set-mode-story"){
-    closeModal();
-    if(currentOp().id === "campaign"){ toast("Сюжетный режим уже выбран.", "ok"); return; }
-    selectOperation("campaign");
-  }
-  else if(act === "set-mode-endless"){
-    closeModal();
-    if(currentOp().endless){ toast("Бесконечный режим уже выбран.", "ok"); return; }
-    selectOperation("endless");
-  }
   else if(act === "mode-story"){ closeModal(); operationsModal(); }
-  else if(act === "mode-endless"){ closeModal(); resetGame("endless"); }
+  else if(act === "mode-endless"){ closeModal(); difficultyModal("endless"); }
   else if(act === "ops") operationsModal();
-  else if(act === "soc") socModal();
-  else if(act === "codex") codexModal();
   else if(act === "hints") toggleHints();
-  else if(act === "kira-hint") kiraAskHint();
-  else if(act === "undo") undo();
-  else if(act === "confirm-op"){ const id = pendingOp; pendingOp = null; if(id) resetGame(id); }
-  else if(act === "settings") settingsModal();
+  else if(act === "hint-next") kiraQuickHint();
+  else if(act === "undo"){ undo(); closeModal(); }
+  else if(act === "confirm-op"){
+    const id = pendingOp;
+    pendingOp = null;
+    if(id){
+      const op = OPERATIONS[id];
+      if(op && (op.holding || op.daily || op.puzzle)) resetGame(id);
+      else difficultyModal(id);
+    }
+  }
+  else if(act === "settings"){ closeModal(); openPage("profile", "set"); }
   else if(act === "whatsnew") whatsNewModal();
+  else if(act === "about") aboutModal();
+  else if(act === "diagnostics") copyDiagnostics();
   else if(act === "kira") kiraModal();
-  else if(act === "profile") profileModal();
+  else if(act === "kira-advice"){ closeModal(); kiraQuickHint(); }
+  else if(act === "profile"){ closeModal(); openPage("profile"); }
   else if(act === "tutorial") requestTutorial();
   else if(act === "start-tutorial") startTutorial();
   else if(act === "tutorial-resume") startTutorial();
@@ -6915,7 +8420,7 @@ document.addEventListener("click", (e) => {
   else if(act === "new-game") confirmNewGame();
   else if(act === "reset-game"){
     const cur = currentOp();
-    if(cur.daily || cur.puzzle || cur.holding){ resetGame(); maybeStartTutorial(); }
+    if(cur.daily || cur.puzzle || cur.holding) resetGame();
     else difficultyModal(state.operation);
   }
   else if(act === "start"){ closeModal(); log("warn", "Смена начата. Периметр на вас."); renderAll(); saveGame(); }
@@ -6936,8 +8441,30 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  /* Пауза реакции не закрывается Escape, выбор — Q/W/E или 1/2/3. */
+  const reactionModal = document.querySelector("#modal-root .modal[data-reaction-choice]");
+  if(reactionModal){
+    const bk = e.key.toLowerCase();
+    if(e.key === "Escape"){ e.preventDefault(); return; }
+    if(bk === "q" || bk === "й" || bk === "1"){ e.preventDefault(); chooseReaction("cut"); }
+    else if(bk === "w" || bk === "ц" || bk === "2"){ e.preventDefault(); chooseReaction("iso"); }
+    else if(bk === "e" || bk === "у" || bk === "3"){ e.preventDefault(); chooseReaction("evac"); }
+    return;
+  }
   if(document.body.classList.contains("intro-open")) return;
-  if(e.key === "Escape"){ closeModal(); return; }
+  if(e.key === "Escape"){
+    if(document.querySelector("#modal-root .modal")) closeModal();
+    else if(PAGE.id) closePage();
+    return;
+  }
+  if(PAGE.id){
+    if(PAGE.id === "academy" && e.key === "/"){
+      e.preventDefault();
+      const inp = document.getElementById("acadSearch");
+      if(inp) inp.focus();
+    }
+    return;
+  }
 
   const modalOpen = !!document.querySelector("#modal-root .modal");
   if(modalOpen) return;
@@ -6948,11 +8475,12 @@ document.addEventListener("keydown", (e) => {
   if(k === "enter" || k === " "){ e.preventDefault(); startWave(); }
   else if(k === "r"){ e.preventDefault(); repair(); }
   else if(k === "t" || k === "е"){ e.preventDefault(); toggleHints(); }
-  else if(k === "h" || k === "?" || k === "р"){ e.preventDefault(); helpModal(false); }
-  else if(k === "s" || k === "ы"){ e.preventDefault(); settingsModal(); }
-  else if(k === "o" || k === "щ"){ e.preventDefault(); operationsModal(); }
-  else if(k === "c" || k === "с"){ e.preventDefault(); codexModal(); }
-  else if(k === "i" || k === "ш"){ e.preventDefault(); socModal(); }
+  else if(k === "h" || k === "?" || k === "р"){ e.preventDefault(); openAcademyAt("acad-rules"); }
+  else if(k === "s" || k === "ы"){ e.preventDefault(); openPage("profile", "set"); }
+  else if(k === "o" || k === "щ"){ e.preventDefault(); openPage("start"); }
+  else if(k === "c" || k === "с"){ e.preventDefault(); openAcademyAt("acad-atk"); }
+  else if(k === "i" || k === "ш"){ e.preventDefault(); openAcademyAt("acad-soc"); }
+  else if(k === "m" || k === "ь"){ e.preventDefault(); menuModal(); }
   else if(k === "g" || k === "п"){ e.preventDefault(); hqModal(); }
   else if(k === "a" || k === "ф"){ e.preventDefault(); toggleAudit(); }
   else if(k === "q" || k === "й"){ e.preventDefault(); playCard("cut"); }
@@ -6977,9 +8505,49 @@ FX.resize();
 startTicker();
 bootGame();
 
+document.addEventListener("input", (e) => {
+  if(e.target && e.target.id === "acadSearch") filterAcademy(e.target.value);
+});
+
+const pageRootEl = document.getElementById("page-root");
+if(pageRootEl){
+  pageRootEl.addEventListener("scroll", () => {
+    if(PAGE.id !== "academy") return;
+    const ids = ["acad-soc", "acad-tools", "acad-atk", "acad-rules", "acad-learn"];
+    let active = ids[0];
+    for(const id of ids){
+      const el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= 160) active = id;
+    }
+    document.querySelectorAll(".acad-nav-btn").forEach(b =>
+      b.classList.toggle("on", b.dataset.scroll === active));
+  }, { passive: true });
+}
+
+/* Ошибки для диагностики (только в памяти). */
+window.__PERR = window.__PERR || [];
+window.addEventListener("error", (e) => {
+  window.__PERR.push("error: " + (e.message || "") + " @ " + (e.filename || "") + ":" + (e.lineno || 0));
+  if(window.__PERR.length > 20) window.__PERR.shift();
+});
+window.addEventListener("unhandledrejection", (e) => {
+  window.__PERR.push("promise: " + ((e.reason && (e.reason.message || e.reason)) || "unknown"));
+  if(window.__PERR.length > 20) window.__PERR.shift();
+});
+
 /* PWA: офлайн-кэш только на http(s), на file:// просто пропускаем. */
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    reg.addEventListener("updatefound", () => {
+      const nw = reg.installing;
+      if(!nw) return;
+      nw.addEventListener("statechange", () => {
+        if(nw.state === "installed" && navigator.serviceWorker.controller){
+          toast("Доступно обновление игры — перезагрузите страницу.", "ok");
+        }
+      });
+    });
+  }).catch(() => {});
 }
 </script>
 </body>
